@@ -2,19 +2,14 @@ import {
   getAllProjects,
   createProjectRecord,
   deleteProjectRecord,
-} from "../_lib/projectsController.js";
-import { captureWebsiteScreenshots } from "../_lib/screenshotController.js";
+} from "./_lib/projectsController.js";
+import { captureWebsiteScreenshots } from "./_lib/screenshotController.js";
 import {
   SESSION_COOKIE_NAME,
   parseCookies,
   verifySessionToken,
-} from "../_lib/authUtils.js";
-
-function sendJson(res: any, status: number, data: any) {
-  res.setHeader("Content-Type", "application/json");
-  res.statusCode = status;
-  res.end(JSON.stringify(data));
-}
+} from "./_lib/authUtils.js";
+import { getPathSegments, parseBody, sendJson, setCorsHeaders } from "./_lib/http.js";
 
 function requireAuth(req: any, res: any, allowedRoles?: string[]) {
   const cookies = parseCookies(req.headers?.cookie);
@@ -37,27 +32,17 @@ function requireAuth(req: any, res: any, allowedRoles?: string[]) {
 }
 
 export default async function handler(req: any, res: any) {
-  res.setHeader("Access-Control-Allow-Origin", "*");
-  res.setHeader(
-    "Access-Control-Allow-Methods",
-    "GET, POST, DELETE, OPTIONS",
-  );
-  res.setHeader("Access-Control-Allow-Headers", "Content-Type, Authorization");
+  setCorsHeaders(res, "GET, POST, DELETE, OPTIONS");
   if (req.method === "OPTIONS") return res.status(200).end();
 
-  const segments: string[] = Array.isArray(req.query.path)
-    ? req.query.path
-    : req.query.path
-      ? [req.query.path]
-      : [];
+  const segments = getPathSegments(req, "/api/projects");
 
   // POST /api/projects/capture-screenshot
   if (segments[0] === "capture-screenshot" && req.method === "POST") {
     if (!requireAuth(req, res, ["super_admin", "admin", "project_manager"]))
       return;
     try {
-      const body =
-        typeof req.body === "string" ? JSON.parse(req.body) : req.body;
+      const body = parseBody(req);
       if (!body?.url || typeof body.url !== "string") {
         return sendJson(res, 400, { error: "Missing or invalid url." });
       }
@@ -70,7 +55,7 @@ export default async function handler(req: any, res: any) {
     }
   }
 
-  // GET /api/projects — list all
+  // GET /api/projects
   if (segments.length === 0 && req.method === "GET") {
     try {
       const projects = await getAllProjects();
@@ -83,13 +68,12 @@ export default async function handler(req: any, res: any) {
     }
   }
 
-  // POST /api/projects — create
+  // POST /api/projects
   if (segments.length === 0 && req.method === "POST") {
     if (!requireAuth(req, res, ["super_admin", "admin", "project_manager"]))
       return;
     try {
-      const body =
-        typeof req.body === "string" ? JSON.parse(req.body) : req.body;
+      const body = parseBody(req);
       const project = await createProjectRecord(body);
       return sendJson(res, 201, project);
     } catch (err: any) {

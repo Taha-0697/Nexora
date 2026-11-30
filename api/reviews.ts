@@ -3,18 +3,13 @@ import {
   createReviewRecord,
   updateReviewRecord,
   deleteReviewRecord,
-} from "../_lib/reviewsController.js";
+} from "./_lib/reviewsController.js";
 import {
   SESSION_COOKIE_NAME,
   parseCookies,
   verifySessionToken,
-} from "../_lib/authUtils.js";
-
-function sendJson(res: any, status: number, data: any) {
-  res.setHeader("Content-Type", "application/json");
-  res.statusCode = status;
-  res.end(JSON.stringify(data));
-}
+} from "./_lib/authUtils.js";
+import { getPathSegments, parseBody, sendJson, setCorsHeaders } from "./_lib/http.js";
 
 function requireAuth(req: any, res: any, allowedRoles?: string[]) {
   const cookies = parseCookies(req.headers?.cookie);
@@ -37,21 +32,12 @@ function requireAuth(req: any, res: any, allowedRoles?: string[]) {
 }
 
 export default async function handler(req: any, res: any) {
-  res.setHeader("Access-Control-Allow-Origin", "*");
-  res.setHeader(
-    "Access-Control-Allow-Methods",
-    "GET, POST, PATCH, PUT, DELETE, OPTIONS",
-  );
-  res.setHeader("Access-Control-Allow-Headers", "Content-Type, Authorization");
+  setCorsHeaders(res);
   if (req.method === "OPTIONS") return res.status(200).end();
 
-  const segments: string[] = Array.isArray(req.query.path)
-    ? req.query.path
-    : req.query.path
-      ? [req.query.path]
-      : [];
+  const segments = getPathSegments(req, "/api/reviews");
 
-  // GET /api/reviews — list all
+  // GET /api/reviews
   if (segments.length === 0 && req.method === "GET") {
     try {
       const reviews = await getAllReviews();
@@ -64,13 +50,12 @@ export default async function handler(req: any, res: any) {
     }
   }
 
-  // POST /api/reviews — create
+  // POST /api/reviews
   if (segments.length === 0 && req.method === "POST") {
     if (!requireAuth(req, res, ["super_admin", "admin", "review_manager"]))
       return;
     try {
-      const body =
-        typeof req.body === "string" ? JSON.parse(req.body) : req.body;
+      const body = parseBody(req);
       const review = await createReviewRecord(body);
       return sendJson(res, 201, review);
     } catch (err: any) {
@@ -81,7 +66,7 @@ export default async function handler(req: any, res: any) {
     }
   }
 
-  // PATCH|PUT /api/reviews/:id — update
+  // PATCH|PUT /api/reviews/:id
   if (
     segments.length === 1 &&
     (req.method === "PUT" || req.method === "PATCH")
@@ -89,8 +74,7 @@ export default async function handler(req: any, res: any) {
     if (!requireAuth(req, res, ["super_admin", "admin", "review_manager"]))
       return;
     try {
-      const body =
-        typeof req.body === "string" ? JSON.parse(req.body) : req.body;
+      const body = parseBody(req);
       const updated = await updateReviewRecord(segments[0], body);
       return sendJson(res, 200, updated);
     } catch (err: any) {

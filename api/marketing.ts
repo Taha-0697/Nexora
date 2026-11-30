@@ -11,18 +11,13 @@ import {
   updateAccountConnection,
   getMarketingBannerPixel,
   updateMarketingBannerPixel,
-} from "../_lib/marketingController.js";
+} from "./_lib/marketingController.js";
 import {
   SESSION_COOKIE_NAME,
   parseCookies,
   verifySessionToken,
-} from "../_lib/authUtils.js";
-
-function sendJson(res: any, status: number, data: any) {
-  res.setHeader("Content-Type", "application/json");
-  res.statusCode = status;
-  res.end(JSON.stringify(data));
-}
+} from "./_lib/authUtils.js";
+import { getPathSegments, parseBody, sendJson, setCorsHeaders } from "./_lib/http.js";
 
 function requireAuth(req: any, res: any) {
   const cookies = parseCookies(req.headers?.cookie);
@@ -44,19 +39,10 @@ function requireAuth(req: any, res: any) {
 }
 
 export default async function handler(req: any, res: any) {
-  res.setHeader("Access-Control-Allow-Origin", "*");
-  res.setHeader(
-    "Access-Control-Allow-Methods",
-    "GET, POST, PATCH, PUT, DELETE, OPTIONS",
-  );
-  res.setHeader("Access-Control-Allow-Headers", "Content-Type, Authorization");
+  setCorsHeaders(res);
   if (req.method === "OPTIONS") return res.status(200).end();
 
-  const segments: string[] = Array.isArray(req.query.path)
-    ? req.query.path
-    : req.query.path
-      ? [req.query.path]
-      : [];
+  const segments = getPathSegments(req, "/api/marketing");
   const resource = segments[0] || "";
   const resourceId = segments[1] || "";
 
@@ -75,9 +61,7 @@ export default async function handler(req: any, res: any) {
     }
     if (!resourceId && req.method === "POST") {
       try {
-        const body =
-          typeof req.body === "string" ? JSON.parse(req.body) : req.body;
-        return sendJson(res, 201, await createMarketingCampaign(body));
+        return sendJson(res, 201, await createMarketingCampaign(parseBody(req)));
       } catch (err: any) {
         return sendJson(res, 400, {
           error: err.message || "Failed to create campaign",
@@ -86,12 +70,10 @@ export default async function handler(req: any, res: any) {
     }
     if (resourceId && (req.method === "PATCH" || req.method === "PUT")) {
       try {
-        const body =
-          typeof req.body === "string" ? JSON.parse(req.body) : req.body;
         return sendJson(
           res,
           200,
-          await updateMarketingCampaign(resourceId, body),
+          await updateMarketingCampaign(resourceId, parseBody(req)),
         );
       } catch (err: any) {
         return sendJson(res, 400, {
@@ -129,9 +111,7 @@ export default async function handler(req: any, res: any) {
     }
     if (!resourceId && req.method === "POST") {
       try {
-        const body =
-          typeof req.body === "string" ? JSON.parse(req.body) : req.body;
-        return sendJson(res, 201, await createMarketingPost(body));
+        return sendJson(res, 201, await createMarketingPost(parseBody(req)));
       } catch (err: any) {
         return sendJson(res, 400, {
           error: err.message || "Failed to create post",
@@ -140,12 +120,10 @@ export default async function handler(req: any, res: any) {
     }
     if (resourceId && (req.method === "PATCH" || req.method === "PUT")) {
       try {
-        const body =
-          typeof req.body === "string" ? JSON.parse(req.body) : req.body;
         return sendJson(
           res,
           200,
-          await updateMarketingPost(resourceId, body),
+          await updateMarketingPost(resourceId, parseBody(req)),
         );
       } catch (err: any) {
         return sendJson(res, 400, {
@@ -183,8 +161,7 @@ export default async function handler(req: any, res: any) {
       req.method === "PUT"
     ) {
       try {
-        const body =
-          typeof req.body === "string" ? JSON.parse(req.body) : req.body;
+        const body = parseBody(req);
         return sendJson(
           res,
           200,
@@ -217,9 +194,11 @@ export default async function handler(req: any, res: any) {
     ) {
       if (!requireAuth(req, res)) return;
       try {
-        const body =
-          typeof req.body === "string" ? JSON.parse(req.body) : req.body;
-        return sendJson(res, 200, await updateMarketingBannerPixel(body));
+        return sendJson(
+          res,
+          200,
+          await updateMarketingBannerPixel(parseBody(req)),
+        );
       } catch (err: any) {
         return sendJson(res, 400, {
           error: err.message || "Failed to update banner & pixel settings",

@@ -3,7 +3,7 @@
   "buildCommand": "prisma generate && vite build",
   "outputDirectory": "dist",
   "functions": {
-    "api/**/*.ts": {
+    "api/*.ts": {
       "maxDuration": 10,
       "memory": 256
     }
@@ -76,6 +76,30 @@
     }
   ],
   "rewrites": [
+    {
+      "source": "/api/auth/(.*)",
+      "destination": "/api/auth?path=$1"
+    },
+    {
+      "source": "/api/projects/(.*)",
+      "destination": "/api/projects?path=$1"
+    },
+    {
+      "source": "/api/reviews/(.*)",
+      "destination": "/api/reviews?path=$1"
+    },
+    {
+      "source": "/api/b2b/(.*)",
+      "destination": "/api/b2b?path=$1"
+    },
+    {
+      "source": "/api/marketing/(.*)",
+      "destination": "/api/marketing?path=$1"
+    },
+    {
+      "source": "/api/admin/(.*)",
+      "destination": "/api/admin?path=$1"
+    },
     {
       "source": "/((?!api/).*)",
       "destination": "/index.html"

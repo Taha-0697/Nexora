@@ -3,39 +3,21 @@ import {
   parseCookies,
   signSessionToken,
   verifySessionToken,
-} from "../_lib/authUtils.js";
-import { authenticateUser } from "../_lib/usersController.js";
-
-function sendJson(res: any, status: number, data: any) {
-  res.setHeader("Content-Type", "application/json");
-  res.statusCode = status;
-  res.end(JSON.stringify(data));
-}
+} from "./_lib/authUtils.js";
+import { authenticateUser } from "./_lib/usersController.js";
+import { getPathSegments, parseBody, sendJson, setCorsHeaders } from "./_lib/http.js";
 
 export default async function handler(req: any, res: any) {
-  res.setHeader("Access-Control-Allow-Origin", "*");
-  res.setHeader(
-    "Access-Control-Allow-Methods",
-    "GET, POST, PATCH, PUT, DELETE, OPTIONS",
-  );
-  res.setHeader(
-    "Access-Control-Allow-Headers",
-    "Content-Type, Authorization, Cookie",
-  );
+  setCorsHeaders(res);
   if (req.method === "OPTIONS") return res.status(200).end();
 
-  const segments: string[] = Array.isArray(req.query.path)
-    ? req.query.path
-    : req.query.path
-      ? [req.query.path]
-      : [];
+  const segments = getPathSegments(req, "/api/auth");
   const route = segments[0] || "";
 
   // POST /api/auth/login
   if (route === "login" && req.method === "POST") {
     try {
-      const body =
-        typeof req.body === "string" ? JSON.parse(req.body) : req.body;
+      const body = parseBody(req);
       const user = await authenticateUser(body.email, body.password);
       if (!user) {
         return sendJson(res, 401, {

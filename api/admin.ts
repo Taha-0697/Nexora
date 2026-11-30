@@ -3,26 +3,21 @@ import {
   createUserRecord,
   updateUserRecord,
   deleteUserRecord,
-} from "../_lib/usersController.js";
-import { getAllTeamMembers } from "../_lib/teamController.js";
+} from "./_lib/usersController.js";
+import { getAllTeamMembers } from "./_lib/teamController.js";
 import {
   getAllInquiries,
   createInquiryRecord,
   updateInquiryStatus,
   deleteInquiryRecord,
-} from "../_lib/inquiriesController.js";
-import { uploadToNeonStorage } from "../_lib/storage.js";
+} from "./_lib/inquiriesController.js";
+import { uploadToNeonStorage } from "./_lib/storage.js";
 import {
   SESSION_COOKIE_NAME,
   parseCookies,
   verifySessionToken,
-} from "../_lib/authUtils.js";
-
-function sendJson(res: any, status: number, data: any) {
-  res.setHeader("Content-Type", "application/json");
-  res.statusCode = status;
-  res.end(JSON.stringify(data));
-}
+} from "./_lib/authUtils.js";
+import { getPathSegments, parseBody, sendJson, setCorsHeaders } from "./_lib/http.js";
 
 function requireAuth(req: any, res: any, allowedRoles?: string[]) {
   const cookies = parseCookies(req.headers?.cookie);
@@ -59,19 +54,10 @@ const UPLOAD_ROLES = [
 ];
 
 export default async function handler(req: any, res: any) {
-  res.setHeader("Access-Control-Allow-Origin", "*");
-  res.setHeader(
-    "Access-Control-Allow-Methods",
-    "GET, POST, PATCH, PUT, DELETE, OPTIONS",
-  );
-  res.setHeader("Access-Control-Allow-Headers", "Content-Type, Authorization");
+  setCorsHeaders(res);
   if (req.method === "OPTIONS") return res.status(200).end();
 
-  const segments: string[] = Array.isArray(req.query.path)
-    ? req.query.path
-    : req.query.path
-      ? [req.query.path]
-      : [];
+  const segments = getPathSegments(req, "/api/admin");
   const resource = segments[0] || "";
   const resourceId = segments[1] || "";
 
@@ -90,9 +76,7 @@ export default async function handler(req: any, res: any) {
     }
     if (!resourceId && req.method === "POST") {
       try {
-        const body =
-          typeof req.body === "string" ? JSON.parse(req.body) : req.body;
-        return sendJson(res, 201, await createUserRecord(body));
+        return sendJson(res, 201, await createUserRecord(parseBody(req)));
       } catch (err: any) {
         return sendJson(res, 400, {
           error: err.message || "Failed to create user",
@@ -101,12 +85,10 @@ export default async function handler(req: any, res: any) {
     }
     if (resourceId && (req.method === "PATCH" || req.method === "PUT")) {
       try {
-        const body =
-          typeof req.body === "string" ? JSON.parse(req.body) : req.body;
         return sendJson(
           res,
           200,
-          await updateUserRecord(resourceId, body),
+          await updateUserRecord(resourceId, parseBody(req)),
         );
       } catch (err: any) {
         const status =
@@ -143,19 +125,15 @@ export default async function handler(req: any, res: any) {
 
   // --- INQUIRIES ---
   if (resource === "inquiries") {
-    // POST is public (lead form submission)
     if (!resourceId && req.method === "POST") {
       try {
-        const body =
-          typeof req.body === "string" ? JSON.parse(req.body) : req.body;
-        return sendJson(res, 201, await createInquiryRecord(body));
+        return sendJson(res, 201, await createInquiryRecord(parseBody(req)));
       } catch (err: any) {
         return sendJson(res, 400, {
           error: err.message || "Failed to create inquiry",
         });
       }
     }
-    // All other inquiry operations require auth
     if (!requireAuth(req, res, LEAD_ROLES)) return;
     if (!resourceId && req.method === "GET") {
       try {
@@ -169,8 +147,7 @@ export default async function handler(req: any, res: any) {
     }
     if (resourceId && (req.method === "PATCH" || req.method === "PUT")) {
       try {
-        const body =
-          typeof req.body === "string" ? JSON.parse(req.body) : req.body;
+        const body = parseBody(req);
         return sendJson(
           res,
           200,
@@ -197,8 +174,7 @@ export default async function handler(req: any, res: any) {
   if (resource === "upload" && req.method === "POST") {
     if (!requireAuth(req, res, UPLOAD_ROLES)) return;
     try {
-      const body =
-        typeof req.body === "string" ? JSON.parse(req.body) : req.body;
+      const body = parseBody(req);
       const { fileBase64, fileName, contentType } = body;
       if (!fileBase64 || !fileName) {
         return sendJson(res, 400, {

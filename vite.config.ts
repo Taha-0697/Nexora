@@ -48,19 +48,19 @@ function devApiPlugin(): Plugin {
         if (root === "health" && rest.length === 0) {
           handlerFile = "/api/health.ts";
         } else if (root === "auth") {
-          handlerFile = "/api/auth/[[...path]].ts";
+          handlerFile = "/api/auth.ts";
         } else if (root === "projects") {
-          handlerFile = "/api/projects/[[...path]].ts";
+          handlerFile = "/api/projects.ts";
         } else if (root === "reviews") {
-          handlerFile = "/api/reviews/[[...path]].ts";
+          handlerFile = "/api/reviews.ts";
         } else if (root === "b2b") {
-          handlerFile = "/api/b2b/[[...path]].ts";
+          handlerFile = "/api/b2b.ts";
         } else if (root === "marketing") {
-          handlerFile = "/api/marketing/[[...path]].ts";
+          handlerFile = "/api/marketing.ts";
         } else if (root === "admin") {
-          handlerFile = "/api/admin/[[...path]].ts";
+          handlerFile = "/api/admin.ts";
         } else if (["users", "team", "inquiries", "upload"].includes(root)) {
-          handlerFile = "/api/admin/[[...path]].ts";
+          handlerFile = "/api/admin.ts";
           pathSegments = [root, ...rest];
         } else {
           res.statusCode = 404;
