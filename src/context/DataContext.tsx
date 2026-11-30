@@ -38,7 +38,7 @@ interface DataContextType {
 
   // Project Actions
   addProject: (project: any) => Promise<any>;
-  updateProject: (project: Project) => void;
+  updateProject: (project: Project) => Promise<any>;
   deleteProject: (id: string) => Promise<any>;
 
   // Review Actions
@@ -361,8 +361,38 @@ export const DataProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
     }
   };
 
-  const updateProject = (updated: Project) => {
-    setProjects(prev => prev.map(p => (p.id === updated.id ? updated : p)));
+  const updateProject = async (updated: Project) => {
+    try {
+      const res = await fetch(`/api/projects/${updated.id}`, {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(updated),
+      });
+
+      if (!res.ok) {
+        let errorDetails = '';
+        try {
+          const errJson = await res.json();
+          errorDetails = errJson.details
+            ? `${errJson.error || 'Database Error'}: ${errJson.details}`
+            : (errJson.error || errJson.message || '');
+        } catch {
+          // ignore
+        }
+        throw new Error(
+          errorDetails
+            ? `[HTTP ${res.status}] ${errorDetails}`
+            : `[HTTP ${res.status} ${res.statusText}] Failed to update project in Neon PostgreSQL.`
+        );
+      }
+
+      const saved = await res.json();
+      setProjects(prev => prev.map(p => (p.id === saved.id ? saved : p)));
+      return saved;
+    } catch (err: any) {
+      console.error('updateProject failed:', err);
+      throw err;
+    }
   };
 
   const deleteProject = async (id: string) => {

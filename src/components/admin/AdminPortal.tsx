@@ -567,7 +567,7 @@ export const AdminPortal: React.FC<AdminPortalProps> = ({ onBackToWebsite }) => 
 
     try {
       if (editingProject) {
-        updateProject({
+        await updateProject({
           ...projectPayload,
           id: editingProject.id
         });
@@ -2682,7 +2682,7 @@ export const AdminPortal: React.FC<AdminPortalProps> = ({ onBackToWebsite }) => 
 
               <div>
                 <label className="block font-semibold text-slate-700 dark:text-slate-300 mb-1">
-                  Short Description
+                  Short Description <span className="text-xs font-normal text-slate-500">(Shown on Portfolio Card &amp; Quick Summary)</span>
                 </label>
                 <textarea
                   rows={2}
@@ -2695,11 +2695,11 @@ export const AdminPortal: React.FC<AdminPortalProps> = ({ onBackToWebsite }) => 
 
               <div>
                 <label className="block font-semibold text-slate-700 dark:text-slate-300 mb-1">
-                  Full Technical Description
+                  Case Study / Long Description <span className="text-xs font-normal text-slate-500">(Shown on Full Case Study Page)</span>
                 </label>
                 <textarea
-                  rows={3}
-                  placeholder="In-depth architecture description and engineering details..."
+                  rows={5}
+                  placeholder="In-depth case study: business challenge, system architecture, engineering decisions, and measurable outcomes..."
                   value={projectForm.fullDescEn}
                   onChange={e => setProjectForm({ ...projectForm, fullDescEn: e.target.value })}
                   className="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white"

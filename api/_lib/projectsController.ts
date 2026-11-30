@@ -72,6 +72,24 @@ export function formatProject(p: any): FormattedProject {
   const customCategory = p.customCategory || (category === 'others' && techStack.length > 0 ? techStack[0] : null);
   const customTechStack = p.customTechStack || (techStack.length > 0 ? techStack.join(', ') : null);
 
+  const shortEn =
+    p.shortDescEn ||
+    (p.shortDesc && typeof p.shortDesc === 'object' ? p.shortDesc.en : typeof p.shortDesc === 'string' ? p.shortDesc : '') ||
+    `${category.toUpperCase()} solution engineered for ${clientName} in ${region}.`;
+  const shortAr =
+    p.shortDescAr ||
+    (p.shortDesc && typeof p.shortDesc === 'object' ? p.shortDesc.ar : '') ||
+    `منظومة ${category.toUpperCase()} تم تطويرها لصالح ${clientName} في ${region}.`;
+
+  const fullEn =
+    p.fullDescEn ||
+    (p.fullDesc && typeof p.fullDesc === 'object' ? p.fullDesc.en : typeof p.fullDesc === 'string' ? p.fullDesc : '') ||
+    shortEn;
+  const fullAr =
+    p.fullDescAr ||
+    (p.fullDesc && typeof p.fullDesc === 'object' ? p.fullDesc.ar : '') ||
+    shortAr;
+
   return {
     id: p.id,
     titleEn,
@@ -95,24 +113,14 @@ export function formatProject(p: any): FormattedProject {
     images: Array.isArray(p.images) && p.images.length > 0 ? p.images : (imageUrl ? [imageUrl] : []),
     techStack,
     tags: techStack,
-    shortDesc: p.shortDesc && typeof p.shortDesc === 'object'
-      ? {
-          en: p.shortDesc.en || `${category.toUpperCase()} solution engineered for ${clientName}.`,
-          ar: p.shortDesc.ar || `منظومة ${category.toUpperCase()} تم تطويرها لـ ${clientName}.`,
-        }
-      : {
-          en: `${category.toUpperCase()} solution engineered for ${clientName} in ${region}.`,
-          ar: `منظومة ${category.toUpperCase()} تم تطويرها لصالح ${clientName} في ${region}.`,
-        },
-    fullDesc: p.fullDesc && typeof p.fullDesc === 'object'
-      ? {
-          en: p.fullDesc.en || `Enterprise architecture engineered for ${clientName}.`,
-          ar: p.fullDesc.ar || `بنية تحتية سحابية مخصصة لـ ${clientName}.`,
-        }
-      : {
-          en: `Custom enterprise-grade solution built for ${clientName} (${region}). Engineered with ${techStack.join(', ')}.`,
-          ar: `حل برمجي مؤسسي متكامل تم تنفيذه لـ ${clientName} (${region}). التقنيات: ${techStack.join(', ')}.`,
-        },
+    shortDesc: {
+      en: shortEn,
+      ar: shortAr,
+    },
+    fullDesc: {
+      en: fullEn,
+      ar: fullAr,
+    },
     metrics: [], // Metric 1/2/3 values completely removed across the application
     featured: p.featured !== undefined ? Boolean(p.featured) : true,
     completionDate: p.completionDate || (p.createdAt ? new Date(p.createdAt).toISOString().slice(0, 7) : '2026-06'),
@@ -216,6 +224,22 @@ export async function createProjectRecord(data: any) {
     techStack = ['.NET Core Web API', 'Next.js', 'MSSQL', 'Redis', 'REST APIs'];
   }
 
+  const shortDescEn = String(
+    data.shortDescEn || (typeof data.shortDesc === 'object' ? data.shortDesc?.en : data.shortDesc) || ''
+  ).trim() || null;
+  const shortDescAr = String(
+    data.shortDescAr || (typeof data.shortDesc === 'object' ? data.shortDesc?.ar : '') || ''
+  ).trim() || null;
+  const fullDescEn = String(
+    data.fullDescEn || (typeof data.fullDesc === 'object' ? data.fullDesc?.en : data.fullDesc) || ''
+  ).trim() || null;
+  const fullDescAr = String(
+    data.fullDescAr || (typeof data.fullDesc === 'object' ? data.fullDesc?.ar : '') || ''
+  ).trim() || null;
+  const images = Array.isArray(data.images)
+    ? data.images.map(String).map((s: string) => s.trim()).filter(Boolean)
+    : imageUrl ? [imageUrl] : [];
+
   try {
     const created = await withTimeout(
       prisma.project.create({
@@ -226,9 +250,14 @@ export async function createProjectRecord(data: any) {
           clientName,
           region,
           imageUrl,
+          images,
           hasLiveDemo,
           liveDemoUrl,
           techStack,
+          shortDescEn,
+          shortDescAr,
+          fullDescEn,
+          fullDescAr,
         },
       }),
       10000,
@@ -248,6 +277,97 @@ export async function createProjectRecord(data: any) {
     console.error('Prisma project.create error:', err);
     const codePrefix = err.code ? `[Postgres/Prisma ${err.code}] ` : '';
     throw new Error(`${codePrefix}${err.message || 'Database error occurred while creating project.'}`);
+  }
+}
+
+export async function updateProjectRecord(id: string, data: any) {
+  if (!id) {
+    throw new Error('Project ID is required.');
+  }
+
+  const titleEn = String(data.titleEn || data.title?.en || '').trim();
+  if (!titleEn) {
+    throw new Error('Title (English) is required.');
+  }
+  const titleAr = String(data.titleAr || data.title?.ar || titleEn).trim();
+
+  const rawCat = String(data.category || 'ERP').trim().toLowerCase();
+  let category = 'ERP';
+  if (rawCat === 'others' || rawCat.includes('other')) category = 'OTHERS';
+  else if (rawCat.includes('web') || rawCat.includes('saas') || rawCat.includes('portal')) category = 'WEB';
+  else if (rawCat.includes('mobile') || rawCat.includes('ios') || rawCat.includes('android') || rawCat.includes('flutter')) category = 'MOBILE';
+  else if (rawCat.includes('ai') || rawCat.includes('llm')) category = 'AI';
+  else if (rawCat.includes('cloud') || rawCat.includes('devops')) category = 'CLOUD';
+  else if (rawCat.includes('proprietary')) category = 'PROPRIETARY';
+
+  const clientName = String(data.clientName || data.client || 'Enterprise Partner').trim();
+  const region = String(data.region || data.country || 'UAE / GCC').trim();
+  const imageUrl = String(
+    data.imageUrl || data.image || 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1200&q=80'
+  ).trim();
+
+  const rawUrl = data.websiteUrl || data.projectUrl || data.liveDemoUrl || data.liveUrl;
+  let liveDemoUrl: string | null = null;
+  if (rawUrl && String(rawUrl).trim()) {
+    let u = String(rawUrl).trim();
+    if (!/^https?:\/\//i.test(u) && !u.startsWith('/') && !u.startsWith('#')) {
+      u = `https://${u}`;
+    }
+    liveDemoUrl = u;
+  }
+  const hasLiveDemo = Boolean(liveDemoUrl || data.hasLiveDemo === true || data.hasLiveDemo === 'true');
+
+  let techStack: string[] = [];
+  if (Array.isArray(data.techStack)) techStack = data.techStack.map(String).map((s: string) => s.trim()).filter(Boolean);
+  else if (Array.isArray(data.tags)) techStack = data.tags.map(String).map((s: string) => s.trim()).filter(Boolean);
+  else if (typeof data.techStack === 'string') techStack = data.techStack.split(',').map((s: string) => s.trim()).filter(Boolean);
+  else if (typeof data.tags === 'string') techStack = data.tags.split(',').map((s: string) => s.trim()).filter(Boolean);
+
+  const shortDescEn = String(
+    data.shortDescEn || (typeof data.shortDesc === 'object' ? data.shortDesc?.en : data.shortDesc) || ''
+  ).trim() || null;
+  const shortDescAr = String(
+    data.shortDescAr || (typeof data.shortDesc === 'object' ? data.shortDesc?.ar : '') || ''
+  ).trim() || null;
+  const fullDescEn = String(
+    data.fullDescEn || (typeof data.fullDesc === 'object' ? data.fullDesc?.en : data.fullDesc) || ''
+  ).trim() || null;
+  const fullDescAr = String(
+    data.fullDescAr || (typeof data.fullDesc === 'object' ? data.fullDesc?.ar : '') || ''
+  ).trim() || null;
+  const images = Array.isArray(data.images)
+    ? data.images.map(String).map((s: string) => s.trim()).filter(Boolean)
+    : imageUrl ? [imageUrl] : [];
+
+  try {
+    const updated = await withTimeout(
+      prisma.project.update({
+        where: { id },
+        data: {
+          titleEn,
+          titleAr,
+          category,
+          clientName,
+          region,
+          imageUrl,
+          images,
+          hasLiveDemo,
+          liveDemoUrl,
+          techStack,
+          shortDescEn,
+          shortDescAr,
+          fullDescEn,
+          fullDescAr,
+        },
+      }),
+      10000,
+      'Database connection timed out while updating project in Neon PostgreSQL.'
+    );
+    return formatProject(updated);
+  } catch (err: any) {
+    console.error('Prisma project.update error:', err);
+    const codePrefix = err.code ? `[Postgres/Prisma ${err.code}] ` : '';
+    throw new Error(`${codePrefix}${err.message || 'Database error occurred while updating project.'}`);
   }
 }
 

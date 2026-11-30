@@ -27,6 +27,7 @@ export type AppView =
   | 'website'
   | 'admin'
   | 'case-studies'
+  | 'project-case-study'
   | 'service-custom-dotnet-erp'
   | 'service-odoo-enterprise'
   | 'service-web-apps'

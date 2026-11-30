@@ -1,6 +1,7 @@
 import {
   getAllProjects,
   createProjectRecord,
+  updateProjectRecord,
   deleteProjectRecord,
 } from "./_lib/projectsController.js";
 import { captureWebsiteScreenshots } from "./_lib/screenshotController.js";
@@ -33,7 +34,7 @@ function requireAuth(req: any, res: any, allowedRoles?: string[]) {
 }
 
 export default async function handler(req: any, res: any) {
-  setCorsHeaders(res, "GET, POST, DELETE, OPTIONS");
+  setCorsHeaders(res, "GET, POST, PATCH, PUT, DELETE, OPTIONS");
   if (req.method === "OPTIONS") return res.status(200).end();
 
   const segments = getPathSegments(req, "/api/projects");
@@ -100,6 +101,21 @@ export default async function handler(req: any, res: any) {
     } catch (err: any) {
       return sendJson(res, 400, {
         error: "Failed to create project",
+        details: err.message,
+      });
+    }
+  }
+
+  // PATCH|PUT /api/projects/:id
+  if (segments.length === 1 && (req.method === "PATCH" || req.method === "PUT")) {
+    if (!requireAuth(req, res, ["super_admin", "admin", "project_manager"]))
+      return;
+    try {
+      const updated = await updateProjectRecord(segments[0], parseBody(req));
+      return sendJson(res, 200, updated);
+    } catch (err: any) {
+      return sendJson(res, 400, {
+        error: "Failed to update project",
         details: err.message,
       });
     }

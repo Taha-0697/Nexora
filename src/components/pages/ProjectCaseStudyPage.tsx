@@ -1,0 +1,266 @@
+import React, { useState, useMemo } from 'react';
+import {
+  ArrowLeft,
+  Building,
+  Globe2,
+  Calendar,
+  ExternalLink,
+  Layers,
+  CheckCircle2,
+  Sparkles,
+} from 'lucide-react';
+import { useData } from '../../context/DataContext';
+import { useLanguage } from '../../context/LanguageContext';
+
+interface ProjectCaseStudyPageProps {
+  projectId: string | null;
+  onBack: () => void;
+  onOpenQuote: (serviceName?: string) => void;
+  onNavigateToEstimator: () => void;
+}
+
+export const ProjectCaseStudyPage: React.FC<ProjectCaseStudyPageProps> = ({
+  projectId,
+  onBack,
+  onOpenQuote,
+  onNavigateToEstimator,
+}) => {
+  const { projects } = useData();
+  const { language } = useLanguage();
+  const isAr = language === 'ar';
+  const [activeImageIndex, setActiveImageIndex] = useState(0);
+
+  const project = useMemo(
+    () => projects.find((p) => p.id === projectId) || projects[0] || null,
+    [projects, projectId],
+  );
+
+  if (!project) {
+    return (
+      <div className="min-h-screen pt-32 pb-20 px-4 max-w-4xl mx-auto text-center">
+        <p className="text-slate-600 dark:text-slate-400 mb-6">
+          {isAr ? 'لم يتم العثور على دراسة الحالة.' : 'Case study not found.'}
+        </p>
+        <button
+          onClick={onBack}
+          className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-indigo-600 text-white font-semibold text-sm hover:bg-indigo-500 transition-colors"
+        >
+          <ArrowLeft className="w-4 h-4" />
+          <span>{isAr ? 'العودة إلى المشاريع' : 'Back to Portfolio'}</span>
+        </button>
+      </div>
+    );
+  }
+
+  const title =
+    typeof project.title === 'object'
+      ? isAr
+        ? project.title.ar || project.title.en
+        : project.title.en
+      : (project as any).titleEn || project.title || 'Project Case Study';
+
+  const shortDesc =
+    typeof project.shortDesc === 'object'
+      ? isAr
+        ? project.shortDesc.ar || project.shortDesc.en
+        : project.shortDesc.en
+      : project.shortDesc || '';
+
+  const longDesc =
+    typeof project.fullDesc === 'object'
+      ? isAr
+        ? project.fullDesc.ar || project.fullDesc.en
+        : project.fullDesc.en
+      : project.fullDesc || shortDesc;
+
+  const gallery =
+    Array.isArray(project.images) && project.images.length > 0
+      ? project.images
+      : project.image
+        ? [project.image]
+        : [];
+  const activeImage = gallery[activeImageIndex] || gallery[0] || project.image;
+
+  const techTags: string[] = Array.isArray(project.tags)
+    ? project.tags
+    : Array.isArray((project as any).techStack)
+      ? (project as any).techStack
+      : [];
+
+  const liveUrl =
+    project.websiteUrl || project.liveDemoUrl || (project as any).projectUrl;
+
+  const paragraphs = String(longDesc || '')
+    .split(/\n+/)
+    .map((p) => p.trim())
+    .filter(Boolean);
+
+  return (
+    <div
+      dir={isAr ? 'rtl' : 'ltr'}
+      className="min-h-screen pt-28 pb-24 px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto"
+    >
+      {/* Back Navigation */}
+      <button
+        type="button"
+        onClick={onBack}
+        className="inline-flex items-center gap-2 text-sm font-semibold text-slate-600 dark:text-slate-400 hover:text-indigo-600 dark:hover:text-sky-400 transition-colors mb-8 cursor-pointer"
+      >
+        <ArrowLeft className="w-4 h-4" />
+        <span>{isAr ? 'العودة إلى المشاريع' : 'Back to Portfolio'}</span>
+      </button>
+
+      {/* Header */}
+      <div className="mb-8">
+        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-50 dark:bg-sky-500/10 border border-indigo-200 dark:border-sky-500/20 text-indigo-700 dark:text-sky-300 text-xs font-bold uppercase tracking-wider mb-4">
+          <Sparkles className="w-3.5 h-3.5" />
+          <span>{project.category || 'Enterprise'} Case Study</span>
+        </div>
+
+        <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold font-heading text-slate-900 dark:text-white tracking-tight mb-5">
+          {title}
+        </h1>
+
+        <div className="flex flex-wrap items-center gap-5 text-sm text-slate-600 dark:text-slate-300 pb-6 border-b border-slate-200 dark:border-slate-800">
+          <div className="flex items-center gap-2">
+            <Building className="w-4 h-4 text-indigo-600 dark:text-sky-400" />
+            <span className="font-semibold">
+              {project.client || (project as any).clientName}
+            </span>
+          </div>
+          <div className="flex items-center gap-2">
+            <Globe2 className="w-4 h-4 text-indigo-600 dark:text-sky-400" />
+            <span className="font-semibold">
+              {project.country || (project as any).region}
+            </span>
+          </div>
+          <div className="flex items-center gap-2">
+            <Calendar className="w-4 h-4 text-indigo-600 dark:text-sky-400" />
+            <span className="font-semibold">
+              {project.completionDate || '2026'}
+            </span>
+          </div>
+        </div>
+      </div>
+
+      {/* Hero Visual & Gallery */}
+      {activeImage && (
+        <div className="mb-10">
+          <div className="rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-800 bg-slate-100 dark:bg-slate-900 shadow-xl">
+            <img
+              src={activeImage}
+              alt={title}
+              className="w-full max-h-[520px] object-cover"
+            />
+          </div>
+          {gallery.length > 1 && (
+            <div className="flex gap-3 mt-4 overflow-x-auto pb-2">
+              {gallery.map((imgUrl, idx) => (
+                <button
+                  key={idx}
+                  type="button"
+                  onClick={() => setActiveImageIndex(idx)}
+                  className={`shrink-0 w-28 h-16 rounded-xl overflow-hidden border-2 transition-all cursor-pointer ${
+                    idx === activeImageIndex
+                      ? 'border-indigo-600 dark:border-sky-400 scale-[1.02]'
+                      : 'border-slate-200 dark:border-slate-800 opacity-70 hover:opacity-100'
+                  }`}
+                >
+                  <img
+                    src={imgUrl}
+                    alt={`${title} view ${idx + 1}`}
+                    className="w-full h-full object-cover"
+                  />
+                </button>
+              ))}
+            </div>
+          )}
+        </div>
+      )}
+
+      {/* Executive Summary (Short Description) */}
+      {shortDesc && (
+        <div className="p-6 rounded-2xl bg-indigo-50/70 dark:bg-sky-500/5 border border-indigo-200/80 dark:border-sky-500/20 mb-10">
+          <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-indigo-700 dark:text-sky-400 mb-2">
+            <CheckCircle2 className="w-4 h-4" />
+            <span>{isAr ? 'ملخص تنفيذي' : 'Executive Summary'}</span>
+          </div>
+          <p className="text-slate-800 dark:text-slate-200 text-base sm:text-lg leading-relaxed font-medium">
+            {shortDesc}
+          </p>
+        </div>
+      )}
+
+      {/* Full Case Study (Long Description) */}
+      <div className="mb-12">
+        <h2 className="text-xl sm:text-2xl font-bold font-heading text-slate-900 dark:text-white mb-4 flex items-center gap-2.5">
+          <Layers className="w-5 h-5 text-indigo-600 dark:text-sky-400" />
+          <span>
+            {isAr
+              ? 'دراسة الحالة والهندسة المعمارية الكاملة'
+              : 'Full Case Study & Engineering Architecture'}
+          </span>
+        </h2>
+        <div className="space-y-4 text-slate-700 dark:text-slate-300 text-base leading-relaxed">
+          {paragraphs.map((para, idx) => (
+            <p key={idx}>{para}</p>
+          ))}
+        </div>
+      </div>
+
+      {/* Deployed Tech Stack */}
+      {techTags.length > 0 && (
+        <div className="mb-12">
+          <h3 className="text-sm font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-3">
+            {isAr ? 'التقنيات المستخدمة' : 'Deployed Tech Stack'}
+          </h3>
+          <div className="flex flex-wrap gap-2">
+            {techTags.map((tag, idx) => (
+              <span
+                key={idx}
+                className="px-3.5 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-900 border border-indigo-200 dark:border-sky-500/30 text-xs font-mono text-indigo-700 dark:text-sky-300 font-semibold"
+              >
+                {tag}
+              </span>
+            ))}
+          </div>
+        </div>
+      )}
+
+      {/* Bottom Actions */}
+      <div className="flex flex-wrap items-center justify-between gap-4 pt-8 border-t border-slate-200 dark:border-slate-800">
+        <div className="flex flex-wrap items-center gap-3">
+          {liveUrl && (
+            <a
+              href={liveUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="px-5 py-3 rounded-xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 font-bold text-sm inline-flex items-center gap-2 shadow-md hover:opacity-90 transition-opacity"
+            >
+              <ExternalLink className="w-4 h-4" />
+              <span>
+                {isAr ? 'زيارة موقع المشروع المباشر' : 'Visit Live Project Website'}
+              </span>
+            </a>
+          )}
+          <button
+            type="button"
+            onClick={() => onOpenQuote(title)}
+            className="px-5 py-3 rounded-xl bg-gradient-to-r from-indigo-600 via-blue-600 to-sky-500 text-white font-bold text-sm shadow-md hover:opacity-95 transition-opacity cursor-pointer"
+          >
+            {isAr ? 'اطلب حلاً مشابهاً' : 'Request Similar Architecture'}
+          </button>
+        </div>
+
+        <button
+          type="button"
+          onClick={onNavigateToEstimator}
+          className="text-sm font-semibold text-indigo-600 dark:text-sky-400 hover:underline cursor-pointer"
+        >
+          {isAr ? 'حاسبة تكلفة المشروع ←' : 'Open Scope Estimator →'}
+        </button>
+      </div>
+    </div>
+  );
+};
+

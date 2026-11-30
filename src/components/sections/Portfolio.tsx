@@ -499,16 +499,16 @@ export const Portfolio: React.FC<PortfolioProps> = ({ onBookDemo }) => {
             <div className="space-y-6 mb-8">
               <div>
                 <h4 className="text-sm font-bold uppercase tracking-wider text-indigo-600 dark:text-sky-400 mb-2">
-                  {language === 'ar' ? 'نظرة عامة على النظام والهندسة المعمارية' : 'System Overview & Engineering Architecture'}
+                  {language === 'ar' ? 'ملخص المشروع' : 'Project Overview'}
                 </h4>
                 <p dir={language === 'ar' ? 'rtl' : 'ltr'} className="text-slate-700 dark:text-slate-300 text-sm sm:text-base leading-relaxed">
                   {(() => {
-                    const rawFullEn = typeof selectedProject.fullDesc === 'object' ? selectedProject.fullDesc.en : (selectedProject.fullDesc || selectedProject.shortDesc || '');
-                    const rawFullAr = typeof selectedProject.fullDesc === 'object' ? selectedProject.fullDesc.ar : '';
+                    const rawShortEn = typeof selectedProject.shortDesc === 'object' ? selectedProject.shortDesc.en : (selectedProject.shortDesc || '');
+                    const rawShortAr = typeof selectedProject.shortDesc === 'object' ? selectedProject.shortDesc.ar : '';
                     if (language === 'ar') {
-                      return arTranslations[selectedProject.id]?.fullDesc || (hasArabicCharacters(rawFullAr) ? rawFullAr : rawFullEn);
+                      return arTranslations[selectedProject.id]?.shortDesc || (hasArabicCharacters(rawShortAr) ? rawShortAr : rawShortEn);
                     }
-                    return rawFullEn;
+                    return rawShortEn;
                   })()}
                 </p>
               </div>
@@ -530,6 +530,21 @@ export const Portfolio: React.FC<PortfolioProps> = ({ onBookDemo }) => {
 
             {/* Modal Actions */}
             <div className="flex flex-wrap items-center justify-end gap-3 pt-6 border-t border-slate-200 dark:border-slate-800">
+              <button
+                type="button"
+                onClick={() => {
+                  const projectId = selectedProject.id;
+                  setSelectedProject(null);
+                  window.dispatchEvent(
+                    new CustomEvent('nexora_open_case_study', { detail: { projectId } })
+                  );
+                }}
+                className="px-5 py-2.5 rounded-xl bg-indigo-50 dark:bg-sky-500/10 border border-indigo-200 dark:border-sky-500/30 text-indigo-700 dark:text-sky-300 font-bold text-xs flex items-center gap-2 transition-all hover:bg-indigo-100 dark:hover:bg-sky-500/20 cursor-pointer"
+              >
+                <ArrowUpRight className="w-4 h-4" />
+                <span>{language === 'ar' ? 'قراءة دراسة الحالة الكاملة' : 'Read Full Case Study'}</span>
+              </button>
+
               {/* Requirement 2: Live Project Website Link */}
               {(selectedProject.websiteUrl || selectedProject.liveDemoUrl || (selectedProject as any).projectUrl) && (
                 <a

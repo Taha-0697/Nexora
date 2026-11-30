@@ -22,6 +22,7 @@ const AiAndAgentsPage = React.lazy(() => import('./components/pages/AiAndAgentsP
 const CloudDevOpsPage = React.lazy(() => import('./components/pages/CloudDevOpsPage').then(m => ({ default: m.CloudDevOpsPage })));
 const ErpModernizationPage = React.lazy(() => import('./components/pages/ErpModernizationPage').then(m => ({ default: m.ErpModernizationPage })));
 const CaseStudiesPage = React.lazy(() => import('./components/pages/CaseStudiesPage').then(m => ({ default: m.CaseStudiesPage })));
+const ProjectCaseStudyPage = React.lazy(() => import('./components/pages/ProjectCaseStudyPage').then(m => ({ default: m.ProjectCaseStudyPage })));
 import { TrustedByMarquee } from './components/sections/TrustedByMarquee';
 import { ErrorBoundary } from './components/common/ErrorBoundary';
 import { Analytics } from '@vercel/analytics/react';
@@ -35,6 +36,7 @@ const PageLoader = () => (
 const MainApp: React.FC = () => {
   const { language } = useLanguage();
   const [currentView, setCurrentView] = useState<AppView>('website');
+  const [activeCaseStudyProjectId, setActiveCaseStudyProjectId] = useState<string | null>(null);
 
   // Modal State
   const [isQuoteModalOpen, setIsQuoteModalOpen] = useState(false);
@@ -58,6 +60,15 @@ const MainApp: React.FC = () => {
         hash === '#case-studies'
       ) {
         setCurrentView('case-studies');
+      } else if (
+        path.startsWith('/projects/') ||
+        hash.startsWith('#projects/')
+      ) {
+        const rawId = path.startsWith('/projects/')
+          ? path.replace('/projects/', '')
+          : hash.replace('#projects/', '');
+        setActiveCaseStudyProjectId(rawId || null);
+        setCurrentView('project-case-study');
       } else if (
         path === '/services/custom-web-erp' ||
         path === '/services/custom-dotnet-erp' ||
@@ -239,8 +250,24 @@ const MainApp: React.FC = () => {
     const handleDemoEvent = (e: any) => {
       handleOpenDemoModal(e.detail?.project);
     };
+    const handleOpenCaseStudyEvent = (e: any) => {
+      const id = e.detail?.projectId;
+      if (!id) return;
+      setActiveCaseStudyProjectId(id);
+      setCurrentView('project-case-study');
+      try {
+        history.pushState(null, '', `/projects/${id}`);
+      } catch {
+        window.location.hash = `#projects/${id}`;
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    };
     window.addEventListener('nexora_book_demo', handleDemoEvent);
-    return () => window.removeEventListener('nexora_book_demo', handleDemoEvent);
+    window.addEventListener('nexora_open_case_study', handleOpenCaseStudyEvent);
+    return () => {
+      window.removeEventListener('nexora_book_demo', handleDemoEvent);
+      window.removeEventListener('nexora_open_case_study', handleOpenCaseStudyEvent);
+    };
   }, [handleOpenDemoModal]);
 
   return (
@@ -296,6 +323,20 @@ const MainApp: React.FC = () => {
                   <CaseStudiesPage
                     onOpenQuote={() => {
                       setQuotePrefill({ serviceName: 'Enterprise Case Studies Inquiry' });
+                      setIsQuoteModalOpen(true);
+                    }}
+                    onNavigateToEstimator={handleNavigateToEstimator}
+                  />
+                </Suspense>
+              )}
+
+              {currentView === 'project-case-study' && (
+                <Suspense fallback={<PageLoader />}>
+                  <ProjectCaseStudyPage
+                    projectId={activeCaseStudyProjectId}
+                    onBack={() => handleNavigate('website', 'portfolio')}
+                    onOpenQuote={(serviceName) => {
+                      setQuotePrefill({ serviceName: serviceName || 'Project Case Study Inquiry' });
                       setIsQuoteModalOpen(true);
                     }}
                     onNavigateToEstimator={handleNavigateToEstimator}

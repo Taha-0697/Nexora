@@ -20,9 +20,14 @@ model Project {
   clientName    String
   region        String
   imageUrl      String
+  images        String[] @default([])
   hasLiveDemo   Boolean  @default(false)
   liveDemoUrl   String?
   techStack     String[] // Array of technologies
+  shortDescEn   String?
+  shortDescAr   String?
+  fullDescEn    String?
+  fullDescAr    String?
   createdAt     DateTime @default(now())
   updatedAt     DateTime @updatedAt
 }
