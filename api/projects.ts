@@ -4,6 +4,7 @@ import {
   deleteProjectRecord,
 } from "./_lib/projectsController.js";
 import { captureWebsiteScreenshots } from "./_lib/screenshotController.js";
+import { getFromNeonStorage } from "./_lib/storage.js";
 import {
   SESSION_COOKIE_NAME,
   parseCookies,
@@ -36,6 +37,26 @@ export default async function handler(req: any, res: any) {
   if (req.method === "OPTIONS") return res.status(200).end();
 
   const segments = getPathSegments(req, "/api/projects");
+
+  // GET /api/projects/asset?key=... (public proxy for private Neon S3 bucket)
+  if (segments[0] === "asset" && req.method === "GET") {
+    const key = typeof req.query?.key === "string" ? req.query.key : "";
+    if (!key) {
+      return sendJson(res, 400, { error: "Missing asset key." });
+    }
+    try {
+      const obj = await getFromNeonStorage(key);
+      if (!obj) {
+        return sendJson(res, 404, { error: "Asset not found." });
+      }
+      res.setHeader("Content-Type", obj.contentType);
+      res.setHeader("Cache-Control", "public, max-age=31536000, immutable");
+      res.statusCode = 200;
+      return res.end(obj.buffer);
+    } catch {
+      return sendJson(res, 404, { error: "Asset not found." });
+    }
+  }
 
   // POST /api/projects/capture-screenshot
   if (segments[0] === "capture-screenshot" && req.method === "POST") {

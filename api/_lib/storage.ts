@@ -1,4 +1,4 @@
-import { S3Client, PutObjectCommand } from "@aws-sdk/client-s3";
+import { S3Client, PutObjectCommand, GetObjectCommand } from "@aws-sdk/client-s3";
 
 const s3Client = new S3Client({
   region: process.env.AWS_REGION || "us-east-2",
@@ -26,7 +26,28 @@ export async function uploadToNeonStorage(
 
   await s3Client.send(command);
 
-  const endpoint = process.env.AWS_ENDPOINT_URL_S3?.replace(/\/$/, "") || "";
-  return `${endpoint}/${BUCKET_NAME}/${key}`;
+  return `/api/projects/asset?key=${encodeURIComponent(key)}`;
 }
 
+export async function getFromNeonStorage(
+  key: string,
+): Promise<{ buffer: Buffer; contentType: string } | null> {
+  const cleanKey = String(key || "").replace(/^\/+/, "");
+  if (!cleanKey || cleanKey.includes("..")) {
+    return null;
+  }
+
+  const command = new GetObjectCommand({
+    Bucket: BUCKET_NAME,
+    Key: cleanKey,
+  });
+
+  const response = await s3Client.send(command);
+  if (!response.Body) return null;
+
+  const bytes = await response.Body.transformToByteArray();
+  return {
+    buffer: Buffer.from(bytes),
+    contentType: response.ContentType || "application/octet-stream",
+  };
+}

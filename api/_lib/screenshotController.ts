@@ -1,6 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
+import { uploadToNeonStorage } from './storage.js';
 
 export interface CapturedScreenshotsResult {
   success: boolean;
@@ -25,7 +26,6 @@ function isBlockedHost(hostname: string): boolean {
     return true;
   }
 
-  // Block private IPv4 ranges & link-local metadata IPs
   const ipv4Match = host.match(/^(\d{1,3})\.(\d{1,3})\.(\d{1,3})\.(\d{1,3})$/);
   if (ipv4Match) {
     const [, a, b] = ipv4Match.map(Number);
@@ -84,9 +84,17 @@ function extFromContentType(contentType: string, fallbackUrl = ''): string {
   return 'png';
 }
 
+function hasS3Config(): boolean {
+  return Boolean(
+    process.env.AWS_ENDPOINT_URL_S3 &&
+      process.env.AWS_ACCESS_KEY_ID &&
+      process.env.AWS_SECRET_ACCESS_KEY,
+  );
+}
+
 async function downloadAndSaveImage(imageUrl: string, slug: string, suffix: string): Promise<string | null> {
   const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), 10000);
+  const timer = setTimeout(() => controller.abort(), 4500);
   try {
     const res = await fetch(imageUrl, {
       signal: controller.signal,
@@ -104,17 +112,34 @@ async function downloadAndSaveImage(imageUrl: string, slug: string, suffix: stri
     const buffer = Buffer.from(arrayBuf);
     if (buffer.length < 1024 || buffer.length > 6 * 1024 * 1024) return null;
 
-    const capturesDir = path.resolve(process.cwd(), 'public', 'uploads', 'captures');
-    fs.mkdirSync(capturesDir, { recursive: true });
-
     const ext = extFromContentType(contentType, imageUrl);
     const hash = crypto.createHash('sha1').update(`${slug}-${suffix}-${Date.now()}`).digest('hex').slice(0, 8);
     const safeSlug = slug.replace(/[^a-z0-9-]/gi, '-').replace(/-+/g, '-').slice(0, 32) || 'site';
     const fileName = `${safeSlug}-${suffix}-${hash}.${ext}`;
-    const filePath = path.join(capturesDir, fileName);
 
-    fs.writeFileSync(filePath, buffer);
-    return `/uploads/captures/${fileName}`;
+    // 1. Prefer Neon Object Storage (S3) when configured (works on Vercel & local)
+    if (hasS3Config()) {
+      try {
+        return await uploadToNeonStorage(`captures/${fileName}`, buffer, contentType);
+      } catch {
+        // fall through to local disk or direct URL
+      }
+    }
+
+    // 2. Local filesystem only when NOT running on Vercel's read-only filesystem
+    if (!process.env.VERCEL) {
+      try {
+        const capturesDir = path.resolve(process.cwd(), 'public', 'uploads', 'captures');
+        fs.mkdirSync(capturesDir, { recursive: true });
+        fs.writeFileSync(path.join(capturesDir, fileName), buffer);
+        return `/uploads/captures/${fileName}`;
+      } catch {
+        // fall through to direct verified URL
+      }
+    }
+
+    // 3. Fallback: return verified external image URL directly
+    return imageUrl;
   } catch {
     return null;
   } finally {
@@ -124,7 +149,7 @@ async function downloadAndSaveImage(imageUrl: string, slug: string, suffix: stri
 
 async function extractOgImagesFromHtml(targetUrl: string): Promise<{ ogImages: string[]; title?: string; description?: string }> {
   const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), 7000);
+  const timer = setTimeout(() => controller.abort(), 4000);
   try {
     const res = await fetch(targetUrl, {
       signal: controller.signal,
@@ -177,9 +202,9 @@ export async function captureWebsiteScreenshots(rawUrl: string): Promise<Capture
   let pageDescription: string | undefined;
   let source = 'microlink';
 
-  // 1. Primary: Microlink screenshot + metadata API
+  // 1. Primary: Microlink screenshot + metadata API (capped to stay within Vercel 10s Hobby timeout)
   const microController = new AbortController();
-  const microTimer = setTimeout(() => microController.abort(), 14000);
+  const microTimer = setTimeout(() => microController.abort(), 5500);
   try {
     const microEndpoint = `https://api.microlink.io/?url=${encodeURIComponent(targetUrl)}&screenshot=true&meta=true`;
     const microRes = await fetch(microEndpoint, { signal: microController.signal });
@@ -220,18 +245,14 @@ export async function captureWebsiteScreenshots(rawUrl: string): Promise<Capture
     }
   }
 
-  const savedImages: string[] = [];
-  for (let i = 0; i < candidateUrls.length; i++) {
-    const item = candidateUrls[i];
-    const saved = await downloadAndSaveImage(item.url, slug, `${item.label}-${i + 1}`);
-    if (saved && !savedImages.includes(saved)) {
-      savedImages.push(saved);
-    }
-  }
+  const downloaded = await Promise.all(
+    candidateUrls.map((item, i) => downloadAndSaveImage(item.url, slug, `${item.label}-${i + 1}`)),
+  );
+  const savedImages = Array.from(new Set(downloaded.filter((u): u is string => Boolean(u))));
 
   if (savedImages.length === 0) {
     throw new Error(
-      'Could not capture a screenshot from this URL. The target site may block automated previews or be unreachable. Please paste an image URL or upload a file manually.'
+      'Could not capture a screenshot from this URL. The target site may block automated previews or be unreachable. Please paste an image URL or upload a file manually.',
     );
   }
 
