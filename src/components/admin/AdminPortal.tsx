@@ -431,11 +431,20 @@ export const AdminPortal: React.FC<AdminPortalProps> = ({ onBackToWebsite }) => 
             mergedGallery.push(img);
           }
         }
+        const capturedTags = Array.isArray(data.techStack) ? data.techStack.join(', ') : '';
         return {
           ...prev,
           websiteUrl: data.url || target,
           image: nextImage,
           images: mergedGallery,
+          titleEn: prev.titleEn.trim() ? prev.titleEn : (data.title || prev.titleEn),
+          shortDescEn: prev.shortDescEn.trim()
+            ? prev.shortDescEn
+            : (data.shortDesc || data.description || prev.shortDescEn),
+          fullDescEn: prev.fullDescEn.trim()
+            ? prev.fullDescEn
+            : (data.caseStudy || prev.fullDescEn),
+          tags: prev.tags.trim() ? prev.tags : (capturedTags || prev.tags),
         };
       });
 
@@ -447,7 +456,7 @@ export const AdminPortal: React.FC<AdminPortalProps> = ({ onBackToWebsite }) => 
         }
       })();
       setCaptureSuccess(
-        `Captured ${capturedGallery.length} preview image${capturedGallery.length === 1 ? '' : 's'} from ${host}.`
+        `Captured ${capturedGallery.length} preview image${capturedGallery.length === 1 ? '' : 's'} & extracted details from ${host}.`
       );
     } catch (err: any) {
       setCaptureError(
