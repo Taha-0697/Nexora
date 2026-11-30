@@ -1,0 +1,9 @@
+.graph/
+scripts/
+prisma/seed.ts
+public/uploads/captures/
+*.md
+!README.md
+netlify.toml
+.oxlintrc.json
+

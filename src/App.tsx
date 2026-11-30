@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useCallback } from 'react';
+import React, { Suspense, useState, useEffect, useCallback } from 'react';
 import { ThemeProvider } from './context/ThemeContext';
 import { LanguageProvider, useLanguage } from './context/LanguageContext';
 import { DataProvider } from './context/DataContext';
@@ -12,17 +12,25 @@ import { GoogleReviewsSection } from './components/sections/GoogleReviewsSection
 import { Contact } from './components/sections/Contact';
 import { Footer } from './components/layout/Footer';
 import { QuickQuoteModal } from './components/modals/QuickQuoteModal';
-import { AdminPortal } from './components/admin/AdminPortal';
-import { CustomDotNetErpPage } from './components/pages/CustomDotNetErpPage';
-import { OdooEnterprisePage } from './components/pages/OdooEnterprisePage';
-import { CustomWebAppsPage } from './components/pages/CustomWebAppsPage';
-import { CustomMobileAppsPage } from './components/pages/CustomMobileAppsPage';
-import { AiAndAgentsPage } from './components/pages/AiAndAgentsPage';
-import { CloudDevOpsPage } from './components/pages/CloudDevOpsPage';
-import { ErpModernizationPage } from './components/pages/ErpModernizationPage';
-import { CaseStudiesPage } from './components/pages/CaseStudiesPage';
+// Lazy-loaded pages — each splits into its own chunk for faster initial load
+const AdminPortal = React.lazy(() => import('./components/admin/AdminPortal').then(m => ({ default: m.AdminPortal })));
+const CustomDotNetErpPage = React.lazy(() => import('./components/pages/CustomDotNetErpPage').then(m => ({ default: m.CustomDotNetErpPage })));
+const OdooEnterprisePage = React.lazy(() => import('./components/pages/OdooEnterprisePage').then(m => ({ default: m.OdooEnterprisePage })));
+const CustomWebAppsPage = React.lazy(() => import('./components/pages/CustomWebAppsPage').then(m => ({ default: m.CustomWebAppsPage })));
+const CustomMobileAppsPage = React.lazy(() => import('./components/pages/CustomMobileAppsPage').then(m => ({ default: m.CustomMobileAppsPage })));
+const AiAndAgentsPage = React.lazy(() => import('./components/pages/AiAndAgentsPage').then(m => ({ default: m.AiAndAgentsPage })));
+const CloudDevOpsPage = React.lazy(() => import('./components/pages/CloudDevOpsPage').then(m => ({ default: m.CloudDevOpsPage })));
+const ErpModernizationPage = React.lazy(() => import('./components/pages/ErpModernizationPage').then(m => ({ default: m.ErpModernizationPage })));
+const CaseStudiesPage = React.lazy(() => import('./components/pages/CaseStudiesPage').then(m => ({ default: m.CaseStudiesPage })));
 import { TrustedByMarquee } from './components/sections/TrustedByMarquee';
 import { ErrorBoundary } from './components/common/ErrorBoundary';
+import { Analytics } from '@vercel/analytics/react';
+
+const PageLoader = () => (
+  <div className="min-h-screen flex items-center justify-center">
+    <div className="w-8 h-8 border-2 border-brand-500 border-t-transparent rounded-full animate-spin" />
+  </div>
+);
 
 const MainApp: React.FC = () => {
   const { language } = useLanguage();
@@ -241,9 +249,11 @@ const MainApp: React.FC = () => {
         }`}
     >
       {currentView === 'admin' ? (
-        <ErrorBoundary fallbackTitle="Admin Command Center Error" fallbackMessage="An issue occurred within the Command Center module. You can return to the main site or retry.">
-          <AdminPortal onBackToWebsite={handleReturnToWebsite} />
-        </ErrorBoundary>
+        <Suspense fallback={<PageLoader />}>
+          <ErrorBoundary fallbackTitle="Admin Command Center Error" fallbackMessage="An issue occurred within the Command Center module. You can return to the main site or retry.">
+            <AdminPortal onBackToWebsite={handleReturnToWebsite} />
+          </ErrorBoundary>
+        </Suspense>
       ) : (
         <>
           <Navbar
@@ -282,83 +292,99 @@ const MainApp: React.FC = () => {
               )}
 
               {currentView === 'case-studies' && (
-                <CaseStudiesPage
-                  onOpenQuote={() => {
-                    setQuotePrefill({ serviceName: 'Enterprise Case Studies Inquiry' });
-                    setIsQuoteModalOpen(true);
-                  }}
-                  onNavigateToEstimator={handleNavigateToEstimator}
-                />
+                <Suspense fallback={<PageLoader />}>
+                  <CaseStudiesPage
+                    onOpenQuote={() => {
+                      setQuotePrefill({ serviceName: 'Enterprise Case Studies Inquiry' });
+                      setIsQuoteModalOpen(true);
+                    }}
+                    onNavigateToEstimator={handleNavigateToEstimator}
+                  />
+                </Suspense>
               )}
 
               {currentView === 'service-custom-dotnet-erp' && (
-                <CustomDotNetErpPage
-                  onOpenQuote={() => {
-                    setQuotePrefill({ serviceName: 'Custom .NET Web ERP' });
-                    setIsQuoteModalOpen(true);
-                  }}
-                  onNavigateToEstimator={handleNavigateToEstimator}
-                />
+                <Suspense fallback={<PageLoader />}>
+                  <CustomDotNetErpPage
+                    onOpenQuote={() => {
+                      setQuotePrefill({ serviceName: 'Custom .NET Web ERP' });
+                      setIsQuoteModalOpen(true);
+                    }}
+                    onNavigateToEstimator={handleNavigateToEstimator}
+                  />
+                </Suspense>
               )}
 
               {currentView === 'service-odoo-enterprise' && (
-                <OdooEnterprisePage
-                  onOpenQuote={() => {
-                    setQuotePrefill({ serviceName: 'Odoo Enterprise & Python Bridges' });
-                    setIsQuoteModalOpen(true);
-                  }}
-                  onNavigateToEstimator={handleNavigateToEstimator}
-                />
+                <Suspense fallback={<PageLoader />}>
+                  <OdooEnterprisePage
+                    onOpenQuote={() => {
+                      setQuotePrefill({ serviceName: 'Odoo Enterprise & Python Bridges' });
+                      setIsQuoteModalOpen(true);
+                    }}
+                    onNavigateToEstimator={handleNavigateToEstimator}
+                  />
+                </Suspense>
               )}
 
               {currentView === 'service-web-apps' && (
-                <CustomWebAppsPage
-                  onOpenQuote={() => {
-                    setQuotePrefill({ serviceName: 'Custom Web Apps & REST APIs' });
-                    setIsQuoteModalOpen(true);
-                  }}
-                  onNavigateToEstimator={handleNavigateToEstimator}
-                />
+                <Suspense fallback={<PageLoader />}>
+                  <CustomWebAppsPage
+                    onOpenQuote={() => {
+                      setQuotePrefill({ serviceName: 'Custom Web Apps & REST APIs' });
+                      setIsQuoteModalOpen(true);
+                    }}
+                    onNavigateToEstimator={handleNavigateToEstimator}
+                  />
+                </Suspense>
               )}
 
               {currentView === 'service-mobile-apps' && (
-                <CustomMobileAppsPage
-                  onOpenQuote={() => {
-                    setQuotePrefill({ serviceName: 'Custom Mobile Apps (iOS, Android, Flutter)' });
-                    setIsQuoteModalOpen(true);
-                  }}
-                  onNavigateToEstimator={handleNavigateToEstimator}
-                />
+                <Suspense fallback={<PageLoader />}>
+                  <CustomMobileAppsPage
+                    onOpenQuote={() => {
+                      setQuotePrefill({ serviceName: 'Custom Mobile Apps (iOS, Android, Flutter)' });
+                      setIsQuoteModalOpen(true);
+                    }}
+                    onNavigateToEstimator={handleNavigateToEstimator}
+                  />
+                </Suspense>
               )}
 
               {currentView === 'service-ai-and-agents' && (
-                <AiAndAgentsPage
-                  onOpenQuote={() => {
-                    setQuotePrefill({ serviceName: 'AI Integrations & Agentic Automation' });
-                    setIsQuoteModalOpen(true);
-                  }}
-                  onNavigateToEstimator={handleNavigateToEstimator}
-                />
+                <Suspense fallback={<PageLoader />}>
+                  <AiAndAgentsPage
+                    onOpenQuote={() => {
+                      setQuotePrefill({ serviceName: 'AI Integrations & Agentic Automation' });
+                      setIsQuoteModalOpen(true);
+                    }}
+                    onNavigateToEstimator={handleNavigateToEstimator}
+                  />
+                </Suspense>
               )}
 
               {currentView === 'service-cloud-devops' && (
-                <CloudDevOpsPage
-                  onOpenQuote={() => {
-                    setQuotePrefill({ serviceName: '24/7 Server Management & Cloud DevOps' });
-                    setIsQuoteModalOpen(true);
-                  }}
-                  onNavigateToEstimator={handleNavigateToEstimator}
-                />
+                <Suspense fallback={<PageLoader />}>
+                  <CloudDevOpsPage
+                    onOpenQuote={() => {
+                      setQuotePrefill({ serviceName: '24/7 Server Management & Cloud DevOps' });
+                      setIsQuoteModalOpen(true);
+                    }}
+                    onNavigateToEstimator={handleNavigateToEstimator}
+                  />
+                </Suspense>
               )}
 
               {currentView === 'service-erp-modernization' && (
-                <ErpModernizationPage
-                  onOpenQuote={() => {
-                    setQuotePrefill({ serviceName: 'ERP Modernization & System Integration' });
-                    setIsQuoteModalOpen(true);
-                  }}
-                  onNavigateToEstimator={handleNavigateToEstimator}
-                />
+                <Suspense fallback={<PageLoader />}>
+                  <ErpModernizationPage
+                    onOpenQuote={() => {
+                      setQuotePrefill({ serviceName: 'ERP Modernization & System Integration' });
+                      setIsQuoteModalOpen(true);
+                    }}
+                    onNavigateToEstimator={handleNavigateToEstimator}
+                  />
+                </Suspense>
               )}
             </main>
           </ErrorBoundary>
@@ -384,6 +410,7 @@ export const App: React.FC = () => {
       <LanguageProvider>
         <DataProvider>
           <MainApp />
+          <Analytics />
         </DataProvider>
       </LanguageProvider>
     </ThemeProvider>

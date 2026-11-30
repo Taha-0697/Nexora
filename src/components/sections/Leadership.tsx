@@ -17,7 +17,7 @@ export const Leadership: React.FC = () => {
     const fetchTeam = async () => {
       try {
         setIsLoading(true);
-        const res = await fetch('/api/team');
+        const res = await fetch('/api/admin/team');
         if (res.ok) {
           const data = await res.json();
           if (Array.isArray(data) && data.length > 0) {

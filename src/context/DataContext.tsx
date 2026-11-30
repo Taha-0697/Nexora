@@ -205,7 +205,7 @@ export const DataProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
 
   const refreshInquiries = async () => {
     try {
-      const res = await fetch('/api/inquiries');
+      const res = await fetch('/api/admin/inquiries');
       if (res.ok) {
         const data = await res.json();
         if (Array.isArray(data) && data.length > 0) {
@@ -237,7 +237,7 @@ export const DataProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
     try {
       setIsLoadingUsers(true);
       setUserError(null);
-      const res = await fetch('/api/users');
+      const res = await fetch('/api/admin/users');
       if (res.ok) {
         const data = await res.json();
         if (Array.isArray(data)) {
@@ -543,7 +543,7 @@ export const DataProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
   // Inquiry Handlers (Wired to Neon DB API)
   const addInquiry = async (inquiryData: Omit<Inquiry, 'id' | 'createdAt' | 'status'>) => {
     try {
-      const res = await fetch('/api/inquiries', {
+      const res = await fetch('/api/admin/inquiries', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(inquiryData),
@@ -568,7 +568,7 @@ export const DataProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
   const updateInquiryStatus = async (id: string, status: Inquiry['status']) => {
     setInquiries(prev => prev.map(inq => (inq.id === id ? { ...inq, status } : inq)));
     try {
-      await fetch(`/api/inquiries/${id}`, {
+      await fetch(`/api/admin/inquiries/${id}`, {
         method: 'PATCH',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ status }),
@@ -581,7 +581,7 @@ export const DataProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
   const deleteInquiry = async (id: string) => {
     setInquiries(prev => prev.filter(inq => inq.id !== id));
     try {
-      await fetch(`/api/inquiries/${id}`, { method: 'DELETE' });
+      await fetch(`/api/admin/inquiries/${id}`, { method: 'DELETE' });
     } catch (err) {
       console.warn('API inquiry delete failed:', err);
     }
@@ -590,7 +590,7 @@ export const DataProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
   // Admin User & Roles Handlers (Live Neon DB API — no static users)
   const addAdminUser = async (userData: any): Promise<TeamMember> => {
     try {
-      const res = await fetch('/api/users', {
+      const res = await fetch('/api/admin/users', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(userData),
@@ -612,7 +612,7 @@ export const DataProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
 
   const updateAdminUser = async (updatedUser: TeamMember): Promise<TeamMember> => {
     try {
-      const res = await fetch(`/api/users/${updatedUser.id}`, {
+      const res = await fetch(`/api/admin/users/${updatedUser.id}`, {
         method: 'PATCH',
         credentials: 'include',
         headers: { 'Content-Type': 'application/json' },
@@ -639,7 +639,7 @@ export const DataProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
 
   const deleteAdminUser = async (id: string): Promise<any> => {
     try {
-      const res = await fetch(`/api/users/${id}`, {
+      const res = await fetch(`/api/admin/users/${id}`, {
         method: 'DELETE',
       });
 
@@ -659,7 +659,7 @@ export const DataProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
   const resetUserPassword = (userId: string, newPassword?: string): string => {
     const finalPassword = newPassword?.trim() || `nexora${Math.floor(1000 + Math.random() * 9000)}!`;
     setAdminUsers(prev => prev.map(u => (u.id === userId ? { ...u, password: finalPassword } : u)));
-    fetch(`/api/users/${userId}`, {
+    fetch(`/api/admin/users/${userId}`, {
       method: 'PATCH',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ password: finalPassword }),
@@ -671,7 +671,7 @@ export const DataProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
     const finalPassword = newPassword?.trim() || `Nexora#${new Date().getFullYear()}!`;
     setAdminUsers(prev => {
       prev.forEach(u => {
-        fetch(`/api/users/${u.id}`, {
+        fetch(`/api/admin/users/${u.id}`, {
           method: 'PATCH',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ password: finalPassword }),
@@ -687,7 +687,7 @@ export const DataProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
     if (!target) return false;
     const finalPassword = newPassword?.trim() || `Nexora#${Math.floor(1000 + Math.random() * 9000)}!`;
     setAdminUsers(prev => prev.map(u => (u.id === target.id ? { ...u, password: finalPassword } : u)));
-    fetch(`/api/users/${target.id}`, {
+    fetch(`/api/admin/users/${target.id}`, {
       method: 'PATCH',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ password: finalPassword }),
