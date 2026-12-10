@@ -244,3 +244,99 @@ export async function deleteReviewRecord(id: string, requestingUser?: any) {
   });
   return { success: true, deletedId: deleted.id };
 }
+
+export async function syncGooglePlaceReviews(params: {
+  placeId?: string;
+  apiKey?: string;
+}) {
+  const placeId = String(params.placeId || '').trim();
+  const apiKey = String(params.apiKey || process.env.GOOGLE_PLACES_API_KEY || '').trim();
+
+  if (!placeId) {
+    throw new Error('Google Business Place ID is required to sync reviews.');
+  }
+
+  if (!apiKey) {
+    throw new Error(
+      'Google Places API Key is not configured. Add GOOGLE_PLACES_API_KEY in Vercel environment variables or enter your Places API key in Admin Settings.'
+    );
+  }
+
+  const url = `https://maps.googleapis.com/maps/api/place/details/json?place_id=${encodeURIComponent(
+    placeId
+  )}&fields=name,rating,user_ratings_total,url,reviews&key=${encodeURIComponent(apiKey)}`;
+
+  const res = await fetch(url);
+  if (!res.ok) {
+    throw new Error(`Google Places API returned HTTP ${res.status}.`);
+  }
+
+  const json: any = await res.json();
+  if (json.status !== 'OK' || !json.result) {
+    throw new Error(
+      json.error_message || `Google Places API error: ${json.status || 'UNKNOWN'}`
+    );
+  }
+
+  const place = json.result;
+  const googleReviews: any[] = Array.isArray(place.reviews) ? place.reviews : [];
+
+  const existingReviews = await prisma.review.findMany({
+    select: { id: true, clientName: true, reviewText: true },
+  });
+
+  let importedCount = 0;
+  let skippedCount = 0;
+
+  for (const gr of googleReviews) {
+    const clientName = String(gr.author_name || 'Google Reviewer').trim();
+    const reviewText = String(gr.text || '').trim();
+    if (!reviewText) {
+      skippedCount++;
+      continue;
+    }
+
+    const duplicate = existingReviews.some(
+      (ex) =>
+        ex.clientName.trim().toLowerCase() === clientName.toLowerCase() &&
+        ex.reviewText.trim().toLowerCase() === reviewText.toLowerCase()
+    );
+
+    if (duplicate) {
+      skippedCount++;
+      continue;
+    }
+
+    await prisma.review.create({
+      data: {
+        clientName,
+        role: gr.relative_time_description || 'Google Verified Client',
+        company: place.name || 'Google Business Profile',
+        location: 'Google Maps',
+        rating: Math.min(5, Math.max(1, Number(gr.rating) || 5)),
+        reviewText,
+        reviewTextAr: reviewText,
+        hasVideo: false,
+        verified: true,
+        featured: Number(gr.rating) >= 5,
+        isVisible: true,
+        isGoogleReview: true,
+        googleReviewUrl: gr.author_url || place.url || undefined,
+        avatarUrl: gr.profile_photo_url || undefined,
+      },
+    });
+    importedCount++;
+  }
+
+  return {
+    success: true,
+    importedCount,
+    skippedCount,
+    placeInfo: {
+      name: place.name || undefined,
+      rating: place.rating || undefined,
+      totalReviews: place.user_ratings_total || undefined,
+      url: place.url || undefined,
+    },
+  };
+}

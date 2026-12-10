@@ -183,7 +183,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
             © {new Date().getFullYear()} CodesNStack. {language === 'ar' ? 'جميع الحقوق محفوظة.' : 'All rights reserved.'}
           </div>
           <div className="flex items-center gap-6">
-            <span>Dubai • London • Muscat</span>
+            <span>Oman • UAE • USA • Paksitan • Malaysia</span>
             <span className="w-1 h-1 rounded-full bg-slate-300 dark:bg-slate-700" />
             <span className="font-mono text-emerald-600 dark:text-emerald-400">99.99% SLA Guaranteed</span>
           </div>

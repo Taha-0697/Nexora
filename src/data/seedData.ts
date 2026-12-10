@@ -10,10 +10,14 @@ export const initialGoogleSettings: GoogleReviewSettings = {
   placeId: 'ChIJN1t_tDeuEmsRUsoyG83frY4',
   syncEnabled: true,
   businessName: 'CodesNStack Software House & Cloud Operations',
-  overallRating: 4.9,
-  totalReviewsCount: 148,
+  overallRating: 0,
+  totalReviewsCount: 0,
   lastSyncTimestamp: 'Just now (Live Verified)',
-  googleMapsUrl: 'https://maps.google.com/?q=CodesNStack+Systems+Software+House'
+  googleMapsUrl: 'https://maps.google.com/?q=CodesNStack+Software+House',
+  googleBusinessProfileUrl: '',
+  googleMapsEmbedUrl: '',
+  googlePlacesApiKey: '',
+  showMapEmbed: false
 };
 
 export const initialServices: ServiceItem[] = [
@@ -354,7 +358,8 @@ export const initialProjects: Project[] = [
     client: 'CodesNStack Software Assets',
     country: 'UAE / GCC & Global',
     image: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1200&q=80',
-    tags: ['.NET 9 Core', 'Next.js 15', 'MSSQL', 'Redis', 'Proprietary IP'],
+    tags: ['.NET 9 Core', 'Next.js 15', 'MSSQL', 'Redis', 'Proprietary IP'],
+
     featured: true,
     isProprietary: true,
     demoBookingMetadata: {
@@ -383,7 +388,8 @@ export const initialProjects: Project[] = [
     client: 'CodesNStack Software Assets',
     country: 'Saudi Arabia & UAE',
     image: 'https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=1200&q=80',
-    tags: ['FastAPI', 'PostgreSQL', 'AES-256', 'EDI AS2', 'Proprietary IP'],
+    tags: ['FastAPI', 'PostgreSQL', 'AES-256', 'EDI AS2', 'Proprietary IP'],
+
     featured: true,
     isProprietary: true,
     demoBookingMetadata: {
@@ -412,7 +418,8 @@ export const initialProjects: Project[] = [
     client: 'MedPulse Healthcare Network',
     country: 'Abu Dhabi, UAE',
     image: 'https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&w=1200&q=80',
-    tags: ['.NET Core Web API', 'Next.js', 'MSSQL', 'Redis', 'HL7 FHIR'],
+    tags: ['.NET Core Web API', 'Next.js', 'MSSQL', 'Redis', 'HL7 FHIR'],
+
     featured: true,
     completionDate: '2025'
   },
@@ -435,7 +442,8 @@ export const initialProjects: Project[] = [
     client: 'Respos Retail Systems',
     country: 'Riyadh, Saudi Arabia',
     image: 'https://images.unsplash.com/photo-1556742049-0a67c5574f73?auto=format&fit=crop&w=1200&q=80',
-    tags: ['React 19', '.NET Core', 'MSSQL', 'WebSockets', 'Offline-First'],
+    tags: ['React 19', '.NET Core', 'MSSQL', 'WebSockets', 'Offline-First'],
+
     featured: true,
     completionDate: '2025'
   },
@@ -458,7 +466,8 @@ export const initialProjects: Project[] = [
     client: 'Vanguard Freight Network',
     country: 'GCC & Jordan',
     image: 'https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=1200&q=80',
-    tags: ['Flutter Cross-Platform', 'Native Swift', 'Native Kotlin', 'PostGIS'],
+    tags: ['Flutter Cross-Platform', 'Native Swift', 'Native Kotlin', 'PostGIS'],
+
     featured: true,
     completionDate: '2025'
   },
@@ -481,7 +490,8 @@ export const initialProjects: Project[] = [
     client: 'Meridian Capital Assets',
     country: 'London & Dubai',
     image: 'https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=1200&q=80',
-    tags: ['Python FastAPI', 'pgvector', 'LlamaIndex', 'vLLM', 'Docker'],
+    tags: ['Python FastAPI', 'pgvector', 'LlamaIndex', 'vLLM', 'Docker'],
+
     featured: true,
     completionDate: '2025'
   },
@@ -504,7 +514,8 @@ export const initialProjects: Project[] = [
     client: 'Apex Industrial Automations',
     country: 'Frankfurt & Dammam',
     image: 'https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=1200&q=80',
-    tags: ['AWS EKS', 'Azure AKS', 'Terraform', 'Istio', 'Prometheus'],
+    tags: ['AWS EKS', 'Azure AKS', 'Terraform', 'Istio', 'Prometheus'],
+
     featured: true,
     completionDate: '2025'
   }

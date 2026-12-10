@@ -101,8 +101,8 @@ export const Hero: React.FC<HeroProps> = ({ onOpenQuote, onBookDemo, onOpenConsu
           <div className="flex items-center justify-center mb-5 sm:mb-8">
             <div className="inline-flex flex-wrap items-center justify-center gap-2 px-3 sm:px-4 py-1.5 sm:py-2 rounded-full bg-slate-100/90 dark:bg-slate-900/80 border border-slate-200/90 dark:border-slate-800 shadow-xs text-xs sm:text-sm">
               <span className="text-amber-500 font-extrabold flex items-center gap-1 font-mono">
-                <span>★ 4.9/5 Rating</span>
-                <span className="text-slate-500 dark:text-slate-400 font-medium font-sans">(148 Reviews)</span>
+                <span>★ {googleSettings.overallRating}/5 Rating</span>
+                <span className="text-slate-500 dark:text-slate-400 font-medium font-sans">({googleSettings.totalReviewsCount} Reviews)</span>
               </span>
               <span className="text-slate-300 dark:text-slate-700 hidden sm:inline">•</span>
               <span className="text-slate-600 dark:text-slate-300 font-medium">

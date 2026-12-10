@@ -129,6 +129,10 @@ export interface GoogleReviewSettings {
   totalReviewsCount: number;
   lastSyncTimestamp: string;
   googleMapsUrl: string;
+  googleBusinessProfileUrl?: string;
+  googleMapsEmbedUrl?: string;
+  googlePlacesApiKey?: string;
+  showMapEmbed?: boolean;
 }
 
 // User Roles & Access Control

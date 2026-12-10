@@ -1,4 +1,4 @@
-import React, { createContext, useContext, useState, useEffect } from 'react';
+import React, { createContext, useContext, useState, useEffect, useMemo } from 'react';
 import type { ReactNode } from 'react';
 import type {
   Project,
@@ -46,6 +46,7 @@ interface DataContextType {
   updateReview: (review: Review) => Promise<any>;
   deleteReview: (id: string) => Promise<any>;
   syncGoogleReviews: () => Promise<boolean>;
+  syncGoogleBusinessProfile: () => Promise<{ ok: boolean; message: string; importedCount?: number }>;
   updateGoogleSettings: (settings: Partial<GoogleReviewSettings>) => void;
 
   // Inquiry / Lead Actions
@@ -557,12 +558,62 @@ export const DataProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
     setReviews(prev => prev.filter(r => r.id !== id));
   };
 
+  const syncGoogleBusinessProfile = async (): Promise<{
+    ok: boolean;
+    message: string;
+    importedCount?: number;
+  }> => {
+    try {
+      const res = await fetch('/api/reviews/sync-google', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          placeId: googleSettings.placeId,
+          apiKey: googleSettings.googlePlacesApiKey,
+        }),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        await refreshReviews();
+        return {
+          ok: false,
+          message: data?.error || 'Google Places API sync failed.',
+        };
+      }
+
+      await refreshReviews();
+      setGoogleSettings((prev) => ({
+        ...prev,
+        businessName: data?.placeInfo?.name || prev.businessName,
+        googleMapsUrl: data?.placeInfo?.url || prev.googleMapsUrl,
+        lastSyncTimestamp: `${new Date().toLocaleTimeString()} (Google Synced)`,
+      }));
+      const count = Number(data?.importedCount || 0);
+      return {
+        ok: true,
+        importedCount: count,
+        message:
+          count > 0
+            ? `Imported ${count} new review${count === 1 ? '' : 's'} from Google Business Profile.`
+            : 'Google Business Profile is up to date (all reviews already synced).',
+      };
+    } catch (err: any) {
+      return {
+        ok: false,
+        message: err?.message || 'Unable to reach Google sync endpoint.',
+      };
+    }
+  };
+
   const syncGoogleReviews = async (): Promise<boolean> => {
-    await refreshReviews();
-    setGoogleSettings(prev => ({
-      ...prev,
-      lastSyncTimestamp: new Date().toLocaleTimeString() + ' (DB Synced)'
-    }));
+    const result = await syncGoogleBusinessProfile();
+    if (!result.ok) {
+      await refreshReviews();
+      setGoogleSettings(prev => ({
+        ...prev,
+        lastSyncTimestamp: new Date().toLocaleTimeString() + ' (DB Synced)'
+      }));
+    }
     return true;
   };
 
@@ -858,6 +909,27 @@ export const DataProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
     localStorage.removeItem('codesnstack_marketing_settings');
   };
 
+  const liveGoogleSettings = useMemo<GoogleReviewSettings>(() => {
+    const visibleGoogleReviews = reviews.filter(
+      (r) => r.isVisible !== false && r.isGoogleReview !== false,
+    );
+    const count = visibleGoogleReviews.length;
+    const avg =
+      count > 0
+        ? Number(
+            (
+              visibleGoogleReviews.reduce((sum, r) => sum + (Number(r.rating) || 5), 0) /
+              count
+            ).toFixed(1),
+          )
+        : 0;
+    return {
+      ...googleSettings,
+      overallRating: avg,
+      totalReviewsCount: count,
+    };
+  }, [googleSettings, reviews]);
+
   return (
     <DataContext.Provider
       value={{
@@ -870,7 +942,7 @@ export const DataProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
         refreshReviews,
         inquiries,
         services,
-        googleSettings,
+        googleSettings: liveGoogleSettings,
         adminUsers,
         users: adminUsers,
         isLoadingUsers,
@@ -884,6 +956,7 @@ export const DataProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
         updateReview,
         deleteReview,
         syncGoogleReviews,
+        syncGoogleBusinessProfile,
         updateGoogleSettings,
         addInquiry,
         updateInquiryStatus,

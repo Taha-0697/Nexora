@@ -75,6 +75,7 @@ export const AdminPortal: React.FC<AdminPortalProps> = ({ onBackToWebsite }) => 
     updateReview,
     deleteReview,
     syncGoogleReviews,
+    syncGoogleBusinessProfile,
     inquiries,
     updateInquiryStatus,
     deleteInquiry,
@@ -1884,20 +1885,31 @@ export const AdminPortal: React.FC<AdminPortalProps> = ({ onBackToWebsite }) => 
           <div className="glass-panel p-8 rounded-3xl border border-slate-200 dark:border-slate-800 space-y-7 max-w-3xl bg-white dark:bg-slate-900 shadow-xs">
             <div>
               <h2 className="text-lg font-bold text-slate-900 dark:text-white mb-1">
-                System & Reputation Configuration
+                Google Business Profile, Maps &amp; Reviews Mapping
               </h2>
               <p className="text-xs text-slate-500 dark:text-slate-400">
-                Update Place IDs, Google sync parameters, or restore initial demo data.
+                Map your Google Business Profile, Google Maps location, and Places API to sync live client reviews.
               </p>
             </div>
 
             <div className="space-y-4">
               <div>
-                <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
-                  Google Maps Business Place ID
-                </label>
+                <div className="flex items-center justify-between mb-1">
+                  <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300">
+                    Google Business Place ID
+                  </label>
+                  <a
+                    href="https://developers.google.com/maps/documentation/places/web-service/place-id"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-[11px] text-indigo-600 dark:text-sky-400 hover:underline"
+                  >
+                    Find Place ID ↗
+                  </a>
+                </div>
                 <input
                   type="text"
+                  placeholder="e.g. ChIJN1t_tDeuEmsRUsoyG83frY4"
                   value={googleSettings.placeId}
                   onChange={e => updateGoogleSettings({ placeId: e.target.value })}
                   className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white text-xs font-mono"
@@ -1906,7 +1918,7 @@ export const AdminPortal: React.FC<AdminPortalProps> = ({ onBackToWebsite }) => 
 
               <div>
                 <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
-                  Business Name on Google Maps
+                  Google Business Profile Name
                 </label>
                 <input
                   type="text"
@@ -1918,36 +1930,121 @@ export const AdminPortal: React.FC<AdminPortalProps> = ({ onBackToWebsite }) => 
 
               <div>
                 <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
-                  Google Maps Public Review Link
+                  Google Maps Location URL
                 </label>
                 <input
                   type="text"
+                  placeholder="https://maps.google.com/?q=..."
                   value={googleSettings.googleMapsUrl}
                   onChange={e => updateGoogleSettings({ googleMapsUrl: e.target.value })}
                   className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white text-xs font-mono"
                 />
               </div>
 
-              <div className="flex items-center justify-between pt-2">
+              <div>
+                <div className="flex items-center justify-between mb-1">
+                  <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300">
+                    Google Business Profile &ldquo;Write a Review&rdquo; URL
+                  </label>
+                  {googleSettings.placeId && (
+                    <button
+                      type="button"
+                      onClick={() =>
+                        updateGoogleSettings({
+                          googleBusinessProfileUrl: `https://search.google.com/local/writereview?placeid=${encodeURIComponent(googleSettings.placeId.trim())}`,
+                        })
+                      }
+                      className="text-[11px] font-semibold text-indigo-600 dark:text-sky-400 hover:underline cursor-pointer"
+                    >
+                      Auto-Generate from Place ID
+                    </button>
+                  )}
+                </div>
+                <input
+                  type="text"
+                  placeholder="https://search.google.com/local/writereview?placeid=..."
+                  value={googleSettings.googleBusinessProfileUrl || ''}
+                  onChange={e => updateGoogleSettings({ googleBusinessProfileUrl: e.target.value })}
+                  className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white text-xs font-mono"
+                />
+              </div>
+
+              <div>
+                <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
+                  Google Maps Embed URL <span className="font-normal text-slate-400">(optional, auto-generated if blank)</span>
+                </label>
+                <input
+                  type="text"
+                  placeholder="https://www.google.com/maps/embed?pb=..."
+                  value={googleSettings.googleMapsEmbedUrl || ''}
+                  onChange={e => updateGoogleSettings({ googleMapsEmbedUrl: e.target.value })}
+                  className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white text-xs font-mono"
+                />
+                <label className="mt-2 inline-flex items-center gap-2 text-xs text-slate-700 dark:text-slate-300 cursor-pointer">
+                  <input
+                    type="checkbox"
+                    checked={Boolean(googleSettings.showMapEmbed)}
+                    onChange={e => updateGoogleSettings({ showMapEmbed: e.target.checked })}
+                    className="rounded border-slate-300 text-indigo-600 focus:ring-indigo-500"
+                  />
+                  <span>Show embedded Google Map on Reviews section</span>
+                </label>
+              </div>
+
+              <div>
+                <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
+                  Google Places API Key <span className="font-normal text-slate-400">(optional if GOOGLE_PLACES_API_KEY is set on Vercel)</span>
+                </label>
+                <input
+                  type="password"
+                  placeholder="AIza..."
+                  value={googleSettings.googlePlacesApiKey || ''}
+                  onChange={e => updateGoogleSettings({ googlePlacesApiKey: e.target.value })}
+                  className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white text-xs font-mono"
+                />
+              </div>
+
+              <div className="flex flex-wrap items-center justify-between gap-2 pt-2">
                 <span className="text-[11px] text-slate-500 dark:text-slate-400">
-                  Changes are synced automatically as you type.
+                  Live score: {googleSettings.overallRating}/5 ({googleSettings.totalReviewsCount} Google reviews)
                 </span>
-                <button
-                  type="button"
-                  onClick={() => {
-                    updateGoogleSettings({
-                      placeId: googleSettings.placeId,
-                      businessName: googleSettings.businessName,
-                      googleMapsUrl: googleSettings.googleMapsUrl,
-                    });
-                    setSyncSuccessMessage('System & Reputation settings saved.');
-                    setTimeout(() => setSyncSuccessMessage(''), 3000);
-                  }}
-                  className="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-xs flex items-center gap-1.5 transition-colors cursor-pointer shadow-xs"
-                >
-                  <CheckCircle2 className="w-3.5 h-3.5" />
-                  <span>Save Configuration</span>
-                </button>
+                <div className="flex items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={async () => {
+                      setIsSyncing(true);
+                      const result = await syncGoogleBusinessProfile();
+                      setIsSyncing(false);
+                      setSyncSuccessMessage(result.message);
+                      setTimeout(() => setSyncSuccessMessage(''), 5000);
+                    }}
+                    disabled={isSyncing}
+                    className="px-4 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-200 border border-slate-200 dark:border-slate-700 font-bold text-xs flex items-center gap-1.5 transition-colors cursor-pointer disabled:opacity-50"
+                  >
+                    <RefreshCw className={`w-3.5 h-3.5 ${isSyncing ? 'animate-spin' : ''}`} />
+                    <span>{isSyncing ? 'Syncing...' : 'Sync Live Google Reviews'}</span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      updateGoogleSettings({
+                        placeId: googleSettings.placeId,
+                        businessName: googleSettings.businessName,
+                        googleMapsUrl: googleSettings.googleMapsUrl,
+                        googleBusinessProfileUrl: googleSettings.googleBusinessProfileUrl,
+                        googleMapsEmbedUrl: googleSettings.googleMapsEmbedUrl,
+                        googlePlacesApiKey: googleSettings.googlePlacesApiKey,
+                        showMapEmbed: googleSettings.showMapEmbed,
+                      });
+                      setSyncSuccessMessage('Google Business Profile & Maps mapping saved.');
+                      setTimeout(() => setSyncSuccessMessage(''), 3000);
+                    }}
+                    className="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-xs flex items-center gap-1.5 transition-colors cursor-pointer shadow-xs"
+                  >
+                    <CheckCircle2 className="w-3.5 h-3.5" />
+                    <span>Save Mapping</span>
+                  </button>
+                </div>
               </div>
               {syncSuccessMessage && (
                 <div className="p-2.5 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 text-emerald-700 dark:text-emerald-300 text-xs flex items-center gap-2">

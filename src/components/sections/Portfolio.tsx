@@ -14,7 +14,6 @@ import {
   Calendar,
   Building,
   Globe2,
-  Play,
   Video,
   Images,
   ExternalLink
@@ -51,8 +50,8 @@ export const Portfolio: React.FC<PortfolioProps> = ({ onBookDemo }) => {
       const projectTags: string[] = Array.isArray(p.tags)
         ? p.tags
         : Array.isArray((p as any).techStack)
-        ? (p as any).techStack
-        : [];
+          ? (p as any).techStack
+          : [];
       const protectedTerms = [enTitle, clientName, ...projectTags].filter(Boolean);
 
       const enShort = typeof p.shortDesc === 'object' ? p.shortDesc.en : (p.shortDesc || '');
@@ -135,7 +134,7 @@ export const Portfolio: React.FC<PortfolioProps> = ({ onBookDemo }) => {
     }
 
     if (pendingTasks.length > 0) {
-      Promise.all(pendingTasks).catch(() => {});
+      Promise.all(pendingTasks).catch(() => { });
     }
 
     return () => {
@@ -194,8 +193,8 @@ export const Portfolio: React.FC<PortfolioProps> = ({ onBookDemo }) => {
               key={tab.id}
               onClick={() => setActiveCategory(tab.id as ServiceCategory)}
               className={`px-3 sm:px-4 py-1.5 sm:py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all cursor-pointer ${activeCategory === tab.id
-                  ? 'bg-indigo-600 text-white font-bold shadow-md shadow-indigo-600/20'
-                  : 'bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:text-indigo-600 dark:hover:text-white hover:bg-slate-50 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700/60 shadow-2xs'
+                ? 'bg-indigo-600 text-white font-bold shadow-md shadow-indigo-600/20'
+                : 'bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:text-indigo-600 dark:hover:text-white hover:bg-slate-50 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700/60 shadow-2xs'
                 }`}
             >
               {tab.label}
@@ -281,7 +280,7 @@ export const Portfolio: React.FC<PortfolioProps> = ({ onBookDemo }) => {
                       </div>
 
                       {/* Pulsing Watch 30s Demo Badge (Phase 4) */}
-                      <button
+                      {/* <button
                         type="button"
                         onClick={(e) => {
                           e.stopPropagation();
@@ -296,7 +295,7 @@ export const Portfolio: React.FC<PortfolioProps> = ({ onBookDemo }) => {
                         </span>
                         <Play className="w-3 h-3 fill-current text-sky-300 group-hover/demobtn:text-white" />
                         <span>{language === 'ar' ? 'عرض 30ث' : 'Watch 30s Demo'}</span>
-                      </button>
+                      </button> */}
 
                       {/* Client & Country */}
                       <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between text-xs text-slate-200">
@@ -457,11 +456,10 @@ export const Portfolio: React.FC<PortfolioProps> = ({ onBookDemo }) => {
                           key={idx}
                           type="button"
                           onClick={() => setActiveModalImageIndex(idx)}
-                          className={`relative w-20 h-14 rounded-lg overflow-hidden border-2 transition-all shrink-0 cursor-pointer ${
-                            activeModalImageIndex === idx
-                              ? 'border-indigo-500 scale-105 shadow-md shadow-indigo-500/20'
-                              : 'border-slate-200 dark:border-slate-700 opacity-60 hover:opacity-100'
-                          }`}
+                          className={`relative w-20 h-14 rounded-lg overflow-hidden border-2 transition-all shrink-0 cursor-pointer ${activeModalImageIndex === idx
+                            ? 'border-indigo-500 scale-105 shadow-md shadow-indigo-500/20'
+                            : 'border-slate-200 dark:border-slate-700 opacity-60 hover:opacity-100'
+                            }`}
                         >
                           <img
                             src={imgUrl}
@@ -596,7 +594,7 @@ export const Portfolio: React.FC<PortfolioProps> = ({ onBookDemo }) => {
             onClick={() => setVideoWalkthroughProject(null)}
           />
           <div className="relative w-full max-w-4xl bg-slate-900 border border-slate-750 rounded-3xl p-6 sm:p-7 shadow-2xl z-10 overflow-hidden text-white">
-            
+
             {/* Modal Header */}
             <div className="flex items-center justify-between pb-4 mb-4 border-b border-slate-800">
               <div className="flex items-center gap-3">
