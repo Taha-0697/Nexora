@@ -170,7 +170,7 @@ export async function requestAdminPasswordResetOtp(
 
   // Security Dispatch: Send OTP via email provider & log in development
   console.log(
-    `%c[NEXORA AUTH SECURITY]%c 6-digit Verification Code for ${normalizedEmail}: %c${rawOtp}%c (Valid for 10 min)`,
+    `%c[CODESNSTACK AUTH SECURITY]%c 6-digit Verification Code for ${normalizedEmail}: %c${rawOtp}%c (Valid for 10 min)`,
     'background: #312E81; color: #818CF8; font-weight: bold; padding: 2px 4px; border-radius: 4px;',
     'color: inherit;',
     'background: #047857; color: #34D399; font-weight: bold; padding: 2px 4px; border-radius: 4px;',
@@ -283,7 +283,7 @@ export async function verifyAdminOtpAndResetPassword(
 
   // Invalidate any active sessions
   if (typeof sessionStorage !== 'undefined') {
-    sessionStorage.removeItem('nexora_active_user');
+    sessionStorage.removeItem('codesnstack_active_user');
   }
 
   // Execute the password update

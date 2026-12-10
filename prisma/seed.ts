@@ -18,7 +18,7 @@ async function main() {
       region: 'UAE, Saudi Arabia & Oman',
       imageUrl: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1200&q=80',
       hasLiveDemo: true,
-      liveDemoUrl: 'https://demo-erp.nexora.io',
+      liveDemoUrl: 'https://demo-erp.codesnstack.io',
       techStack: ['.NET Core Web API', 'Next.js', 'React.js', 'MSSQL Server', 'Redis Cache', 'REST APIs'],
     },
     {
@@ -29,7 +29,7 @@ async function main() {
       region: 'Saudi Arabia & Bahrain',
       imageUrl: 'https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=1200&q=80',
       hasLiveDemo: true,
-      liveDemoUrl: 'https://omniportal.nexora.io',
+      liveDemoUrl: 'https://omniportal.codesnstack.io',
       techStack: ['Next.js 15', 'ASP.NET Core', 'MSSQL Database', 'Customs REST API', 'Azure Cloud'],
     },
     {
@@ -40,7 +40,7 @@ async function main() {
       region: 'Kuwait & UAE',
       imageUrl: 'https://images.unsplash.com/photo-1559526324-4b87b5e36e44?auto=format&fit=crop&w=1200&q=80',
       hasLiveDemo: true,
-      liveDemoUrl: 'https://aurapay.nexora.io',
+      liveDemoUrl: 'https://aurapay.codesnstack.io',
       techStack: ['iOS (Swift)', 'Android (Kotlin)', '.NET Core Web API', 'MSSQL Always-On', 'Biometric Security'],
     },
     {
@@ -51,7 +51,7 @@ async function main() {
       region: 'Egypt & Saudi Arabia',
       imageUrl: 'https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1200&q=80',
       hasLiveDemo: true,
-      liveDemoUrl: 'https://intellipulse.nexora.io',
+      liveDemoUrl: 'https://intellipulse.codesnstack.io',
       techStack: ['Python AI', '.NET Core API', 'FastAPI', 'MSSQL Analytics', 'React Dashboard'],
     },
     {
@@ -73,7 +73,7 @@ async function main() {
       region: 'Oman & Saudi Arabia',
       imageUrl: 'https://images.unsplash.com/photo-1553413077-190dd305871c?auto=format&fit=crop&w=1200&q=80',
       hasLiveDemo: true,
-      liveDemoUrl: 'https://apex-logistics.nexora.io',
+      liveDemoUrl: 'https://apex-logistics.codesnstack.io',
       techStack: ['.NET Core Web API', 'Next.js', 'MSSQL Server', 'Redis Distributed Lock', 'Barcode Engine'],
     },
   ];
@@ -97,7 +97,7 @@ async function main() {
         company: 'Trans-Gulf Maritime Logistics',
         location: 'Dubai, UAE',
         rating: 5,
-        reviewText: 'Nexora engineered our mission-critical customs & multi-port ERP from scratch on .NET 9 and MSSQL. Their microsecond real-time sync with GCC customs APIs eliminated our 14-hour cargo dispatch bottlenecks. Best engineering team in the region.',
+        reviewText: 'CodesNStack engineered our mission-critical customs & multi-port ERP from scratch on .NET 9 and MSSQL. Their microsecond real-time sync with GCC customs APIs eliminated our 14-hour cargo dispatch bottlenecks. Best engineering team in the region.',
         hasVideo: true,
         videoUrl: 'https://assets.mixkit.co/videos/preview/mixkit-software-developer-working-on-code-42994-large.mp4',
         verified: true,
@@ -123,7 +123,7 @@ async function main() {
         company: 'Sultanate Trading & Contracting',
         location: 'Muscat, Oman',
         rating: 5,
-        reviewText: 'The predictive AI engine and custom web ERP built by Nexora handles 45,000+ daily orders with sub-second response times. Their team’s transparency, speed, and PostgreSQL data replication architecture are unmatched.',
+        reviewText: 'The predictive AI engine and custom web ERP built by CodesNStack handles 45,000+ daily orders with sub-second response times. Their team’s transparency, speed, and PostgreSQL data replication architecture are unmatched.',
         hasVideo: false,
         videoUrl: null,
         verified: true,
@@ -134,7 +134,7 @@ async function main() {
         company: 'Gulf Horizon Petrochemical Logistics',
         location: 'Riyadh, Saudi Arabia',
         rating: 5,
-        reviewText: 'Our previous monolithic ERP was causing millions in delayed dispatches. Nexora replaced it with a modern Next.js 15 and .NET Core architecture with distributed Redis caching. 99.999% uptime achieved across all GCC sites.',
+        reviewText: 'Our previous monolithic ERP was causing millions in delayed dispatches. CodesNStack replaced it with a modern Next.js 15 and .NET Core architecture with distributed Redis caching. 99.999% uptime achieved across all GCC sites.',
         hasVideo: false,
         videoUrl: null,
         verified: true,
@@ -145,7 +145,7 @@ async function main() {
         company: 'Levant & Med Logistics Alliance',
         location: 'Dubai & Beirut',
         rating: 5,
-        reviewText: 'From native mobile drivers apps in Swift & Kotlin to automated financial audits, Nexora delivered exactly on schedule and within budget. Their executive engineering support is world class.',
+        reviewText: 'From native mobile drivers apps in Swift & Kotlin to automated financial audits, CodesNStack delivered exactly on schedule and within budget. Their executive engineering support is world class.',
         hasVideo: true,
         videoUrl: 'https://assets.mixkit.co/videos/preview/mixkit-software-developer-working-on-code-42994-large.mp4',
         verified: true,
@@ -156,7 +156,7 @@ async function main() {
         company: 'Meridian Capital Assets',
         location: 'London, UK',
         rating: 5,
-        reviewText: 'Flawless zero-trust cloud migration and PostgreSQL data synchronization. The Nexora team thinks like enterprise partners rather than mere contractors.',
+        reviewText: 'Flawless zero-trust cloud migration and PostgreSQL data synchronization. The CodesNStack team thinks like enterprise partners rather than mere contractors.',
         hasVideo: false,
         videoUrl: null,
         verified: true,
@@ -220,7 +220,7 @@ async function main() {
   if (userCount === 0) {
     await prisma.teamMember.create({
       data: {
-        email: 'admin@nexora.io',
+        email: 'admin@codesnstack.io',
         name: 'Super Administrator',
         roles: ['super_admin', 'admin', 'project_manager', 'marketing_manager', 'review_manager'],
         password: 'admin2026!',

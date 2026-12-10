@@ -31,7 +31,7 @@ function readJsonBody(req: any): Promise<any> {
 
 function devApiPlugin(): Plugin {
   return {
-    name: "nexora-dev-api",
+    name: "codesnstack-dev-api",
     configureServer(server) {
       server.middlewares.use(async (req, res, next) => {
         const rawUrl = req.url || "";

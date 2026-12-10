@@ -13,7 +13,7 @@ const ThemeContext = createContext<ThemeContextType | undefined>(undefined);
 export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [theme, setThemeState] = useState<Theme>(() => {
     // Check localStorage first
-    const saved = localStorage.getItem('nexora_theme');
+    const saved = localStorage.getItem('codesnstack_theme');
     if (saved === 'light' || saved === 'dark') {
       return saved;
     }
@@ -31,7 +31,7 @@ export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({ childre
       root.classList.add('light');
     }
     root.setAttribute('data-theme', theme);
-    localStorage.setItem('nexora_theme', theme);
+    localStorage.setItem('codesnstack_theme', theme);
   }, [theme]);
 
   const toggleTheme = () => {

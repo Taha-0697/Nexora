@@ -2,7 +2,7 @@ import React, { useState, useRef, useEffect } from 'react';
 import { useLanguage } from '../../context/LanguageContext';
 import { useData } from '../../context/DataContext';
 import { useTheme } from '../../context/ThemeContext';
-import { NexoraLogo } from '../common/NexoraLogo';
+import { CodesNStackLogo } from '../common/CodesNStackLogo';
 import {
   Menu,
   X,
@@ -141,7 +141,7 @@ export const Navbar: React.FC<NavbarProps> = ({
               onClick={() => handleNavigate('website')}
               className="cursor-pointer group shrink-0"
             >
-              <NexoraLogo size="sm" />
+              <CodesNStackLogo size="sm" />
             </div>
 
             {/* Desktop Navigation Links (Strictly single-line, zero overlap) */}
@@ -380,7 +380,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                 onClick={() => scrollToSection('why-us')}
                 className="hidden 2xl:inline-flex px-2.5 py-1.5 rounded-lg text-[13px] font-semibold whitespace-nowrap text-slate-600 dark:text-slate-300 hover:text-indigo-600 dark:hover:text-sky-400 hover:bg-slate-100/70 dark:hover:bg-slate-800/50 transition-colors cursor-pointer"
               >
-                {language === 'ar' ? 'لماذا نيكسورا؟' : 'Why Nexora'}
+                {language === 'ar' ? 'لماذا CodesNStack؟' : 'Why CodesNStack'}
               </button>
               <button
                 onClick={() => scrollToSection('reviews')}
@@ -603,7 +603,7 @@ export const Navbar: React.FC<NavbarProps> = ({
               onClick={() => scrollToSection('why-us')}
               className="block w-full text-left py-2 text-sm font-semibold text-slate-700 dark:text-slate-200 hover:text-indigo-600 dark:hover:text-sky-400"
             >
-              {language === 'ar' ? 'لماذا نيكسورا؟' : 'Why Nexora'}
+              {language === 'ar' ? 'لماذا CodesNStack؟' : 'Why CodesNStack'}
             </button>
             <button
               onClick={() => scrollToSection('reviews')}

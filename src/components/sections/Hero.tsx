@@ -47,8 +47,8 @@ export const Hero: React.FC<HeroProps> = ({ onOpenQuote, onBookDemo, onOpenConsu
             <ShieldCheck className="w-3.5 h-3.5 text-indigo-600 dark:text-sky-400" />
             <span>
               {language === 'ar'
-                ? 'بيت برمجيات متكامل • أنظمة ERP مخصصة • بوابات وتطبيقات سحابية'
-                : 'Enterprise Software House • Custom ERP • Web Portals & Apps'}
+                ? 'بيت برمجيات متكامل • أنظمة ERP مخصصة و Odoo ERP • بوابات وتطبيقات سحابية'
+                : 'Enterprise Software House • Custom ERP & Odoo ERP • Web Portals & Apps'}
             </span>
           </div>
         </div>
@@ -58,16 +58,16 @@ export const Hero: React.FC<HeroProps> = ({ onOpenQuote, onBookDemo, onOpenConsu
           <h1 className="text-3xl sm:text-6xl lg:text-7xl font-black tracking-tight text-slate-900 dark:text-white leading-[1.12] mb-4 sm:mb-6">
             <span>{language === 'ar' ? 'نهندس ' : 'Engineering '}</span>
             <span className="text-gradient-cyan">
-              {language === 'ar' ? 'أنظمة ERP وبوابات' : 'Custom Web ERPs'}
+              {language === 'ar' ? 'أنظمة Custom & Odoo ERP' : 'Custom & Odoo ERPs'}
             </span>
             <br className="hidden sm:inline" />
-            <span>{language === 'ar' ? ' ومواقع وتطبيقات مخصصة' : ' & High-Impact Portals'}</span>
+            <span>{language === 'ar' ? ' وبوابات وتطبيقات مخصصة' : ' & High-Impact Portals'}</span>
           </h1>
 
           <p className="text-sm sm:text-lg text-slate-600 dark:text-slate-300 max-w-3xl mx-auto mb-6 sm:mb-9 leading-relaxed font-normal">
             {language === 'ar'
-              ? 'بيت برمجيات متخصص في بناء أنظمة تخطيط الموارد المخصصة (Custom ERP) والبوابات المؤسسية وتطبيقات الجوال. نعتمد على .NET Core Web API، وReact / Next.js، وNode.js، وقواعد بيانات MSSQL، مع تطبيقات أصيلة بـ Swift و Kotlin و Flutter، مع تركيز مطلق على الحلول البرمجية المخصصة (Customized Solutions) لاحتياجات عملك.'
-              : 'Full-cycle enterprise software house crafting bespoke Web ERPs, client portals, and mobile apps. Powered by .NET Core Web API, React, Next.js, Node.js, and MSSQL databases, with native iOS Swift, Android Kotlin, Flutter, and cutting-edge AI integrations built for high performance.'}
+              ? 'بيت برمجيات متخصص في بناء أنظمة تخطيط الموارد المخصصة (Custom ERP) وأنظمة Odoo ERP المؤسسية والبوابات وتطبيقات الجوال. نعتمد على .NET Core Web API و Python و React / Next.js و Node.js وقواعد بيانات MSSQL و PostgreSQL، مع تطبيقات أصيلة بـ Swift و Kotlin و Flutter.'
+              : 'Full-cycle enterprise software house crafting bespoke Custom ERPs, Odoo ERP implementations, client portals, and mobile apps. Powered by .NET Core Web API, Python, React, Next.js, Node.js, MSSQL & PostgreSQL, with native iOS Swift, Android Kotlin, Flutter, and AI integrations built for scale.'}
           </p>
 
           {/* Primary CTA Row — 2 prominent buttons */}

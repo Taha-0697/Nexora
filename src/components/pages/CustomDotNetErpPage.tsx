@@ -52,7 +52,7 @@ export const CustomDotNetErpPage: React.FC<CustomDotNetErpPageProps> = ({
           <p className="text-slate-600 dark:text-slate-300 text-lg sm:text-xl max-w-3xl leading-relaxed mb-8">
             {language === 'ar'
               ? 'تخلص من القيود والاشتراكات الشهرية المتصاعدة للأنظمة الجاهزة. نبني لك منصة ERP مخصصة بنسبة 100% لعملياتك مع تسليم كامل للملكية الفكرية وشفرة المصدر وتراخيص مستخدمين غير محدودة.'
-              : 'Eliminate rigid SaaS templates and escalating per-user fees. Nexora engineers tailored, mission-critical Web ERPs with microsecond .NET microservices, MSSQL relational integrity, and 100% intellectual property ownership.'}
+              : 'Eliminate rigid SaaS templates and escalating per-user fees. CodesNStack engineers tailored, mission-critical Web ERPs with microsecond .NET microservices, MSSQL relational integrity, and 100% intellectual property ownership.'}
           </p>
 
           <div className="flex flex-wrap items-center gap-4">

@@ -216,7 +216,7 @@ const QuickQuoteModalComponent: React.FC<QuickQuoteModalProps> = ({
                   : `Thank you for booking a live demo for ${prefillScope?.productName || 'our proprietary suite'}. Our lead systems architect will email you a calendar invite with private live staging environment credentials.`)
                 : (language === 'ar' 
                   ? 'شكراً لتواصلك مع نيكسورا سيستمز. تم إدراج طلبك في بوابة الإدارة وسيقوم مهندس الحلول بالتواصل معك خلال ساعات قليلة.'
-                  : 'Thank you for connecting with Nexora Systems. Our solution engineering lead will review your requirements and reach out within 4 hours.')}
+                  : 'Thank you for connecting with CodesNStack. Our solution engineering lead will review your requirements and reach out within 4 hours.')}
             </p>
             <button
               onClick={() => {
@@ -397,7 +397,7 @@ const QuickQuoteModalComponent: React.FC<QuickQuoteModalProps> = ({
                       <span>
                         {isDemo
                           ? (language === 'ar' ? 'تأكيد حجز العرض التجريبي المباشر ←' : 'Confirm Free Live Demo Request →')
-                          : (language === 'ar' ? 'إرسال طلب العرض الفني لكبار المعماريين' : 'Submit Inquiry to Nexora Architects')}
+                          : (language === 'ar' ? 'إرسال طلب العرض الفني لكبار المعماريين' : 'Submit Inquiry to CodesNStack Architects')}
                       </span>
                       {isDemo ? <Calendar className="w-3.5 h-3.5" /> : <Send className="w-3.5 h-3.5" />}
                     </>

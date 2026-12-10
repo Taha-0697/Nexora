@@ -9,11 +9,11 @@ import type {
 export const initialGoogleSettings: GoogleReviewSettings = {
   placeId: 'ChIJN1t_tDeuEmsRUsoyG83frY4',
   syncEnabled: true,
-  businessName: 'Nexora Systems Software House & Cloud Operations',
+  businessName: 'CodesNStack Software House & Cloud Operations',
   overallRating: 4.9,
   totalReviewsCount: 148,
   lastSyncTimestamp: 'Just now (Live Verified)',
-  googleMapsUrl: 'https://maps.google.com/?q=Nexora+Systems+Software+House'
+  googleMapsUrl: 'https://maps.google.com/?q=CodesNStack+Systems+Software+House'
 };
 
 export const initialServices: ServiceItem[] = [
@@ -336,10 +336,10 @@ export const initialServices: ServiceItem[] = [
 
 export const initialProjects: Project[] = [
   {
-    id: 'proj-nexora-flow',
+    id: 'proj-codesnstack-flow',
     title: {
-      en: 'Nexora Flow™ Enterprise ERP & Autonomous Operations Suite',
-      ar: 'منظومة Nexora Flow™ لإدارة الموارد والعمليات المؤسسية'
+      en: 'CodesNStack Flow™ Enterprise ERP & Autonomous Operations Suite',
+      ar: 'منظومة CodesNStack Flow™ لإدارة الموارد والعمليات المؤسسية'
     },
     category: 'proprietary',
     categories: ['proprietary', 'erp'],
@@ -348,10 +348,10 @@ export const initialProjects: Project[] = [
       ar: 'أصل برمجي مؤسسي مملوك بنسبة 100% لإدارة الموارد وسلاسل التوريد والربط البنكي الآلي بدون أي اشتراكات متكررة.'
     },
     fullDesc: {
-      en: 'Nexora Flow™ is our flagship proprietary enterprise suite engineered with .NET 9 Core Web API, React 19, MSSQL, and Redis cache clusters. Eliminates recurring per-seat SaaS taxes while delivering sub-40ms ledger updates and enterprise RBAC.',
+      en: 'CodesNStack Flow™ is our flagship proprietary enterprise suite engineered with .NET 9 Core Web API, React 19, MSSQL, and Redis cache clusters. Eliminates recurring per-seat SaaS taxes while delivering sub-40ms ledger updates and enterprise RBAC.',
       ar: 'منظومة متكاملة مملوكة للمؤسسة مبنية على .NET 9 و Next.js و MSSQL تلغي الرسوم الشهرية نهائياً وتوفر استقراراً لحظياً للعمليات.'
     },
-    client: 'Nexora Software Assets',
+    client: 'CodesNStack Software Assets',
     country: 'UAE / GCC & Global',
     image: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1200&q=80',
     tags: ['.NET 9 Core', 'Next.js 15', 'MSSQL', 'Redis', 'Proprietary IP'],
@@ -359,7 +359,7 @@ export const initialProjects: Project[] = [
     isProprietary: true,
     demoBookingMetadata: {
       enabled: true,
-      productName: 'Nexora Flow™ Enterprise ERP Suite',
+      productName: 'CodesNStack Flow™ Enterprise ERP Suite',
       badgeText: 'Instant Staging Access'
     },
     completionDate: '2026'
@@ -380,7 +380,7 @@ export const initialProjects: Project[] = [
       en: 'High-throughput transactional bridge handling AS2, SFTP, and REST JSON/XML payloads with cryptographic payload verification and audit hashing.',
       ar: 'محرك تبادل بيانات عالي السرعة يحقق التوافق التام مع متطلبات الربط الحكومي والمصرفي بأعلى درجات التشفير.'
     },
-    client: 'Nexora Software Assets',
+    client: 'CodesNStack Software Assets',
     country: 'Saudi Arabia & UAE',
     image: 'https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=1200&q=80',
     tags: ['FastAPI', 'PostgreSQL', 'AES-256', 'EDI AS2', 'Proprietary IP'],
@@ -528,12 +528,12 @@ export const initialMarketingSettings: MarketingSettings = {
   },
   bannerUrl: '#estimator',
   seoTitle:
-    'Nexora Systems | Custom Web ERP, Portals, Apps, .NET & Cloud Software House',
+    'CodesNStack | Custom Web ERP, Portals, Apps, .NET & Cloud Software House',
   seoDescription:
     'Premier enterprise software house specializing in Custom Web ERPs, React & Next.js web portals, .NET Core Web APIs, MSSQL, Kotlin, Swift, Flutter, and AI integrations.',
   focusKeywords:
     'Custom ERP, .NET Core Web API, Next.js, React, MSSQL, Swift iOS, Kotlin Android, Flutter, Software House, Cloud DevOps',
-  googleAnalyticsId: 'G-NEXORA2026',
+  googleAnalyticsId: 'G-CODESNSTACK2026',
   metaPixelId: '108492049284920',
   linkedInInsightId: '9840291',
   adCampaigns: [

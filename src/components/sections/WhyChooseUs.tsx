@@ -77,12 +77,12 @@ export const WhyChooseUs: React.FC = () => {
         ar: 'أنظمة ERP مخصصة (.NET)'
       },
       question: {
-        en: 'How does Nexora build 100% bespoke Web ERP systems without per-seat licensing fees?',
-        ar: 'كيف تقوم نيكسورا ببناء أنظمة ERP سحابية مخصصة 100% بدون رسوم تراخيص مستخدمين؟'
+        en: 'How does CodesNStack build 100% bespoke Web ERP & Odoo ERP systems without per-seat licensing fees?',
+        ar: 'كيف تقوم CodesNStack ببناء أنظمة ERP مخصصة وأودو 100% بدون رسوم تراخيص مستخدمين؟'
       },
       answer: {
-        en: 'We engineer mission-critical Web ERP platforms from the ground up using .NET 9 Core Web API microservices, React 19 / Next.js 15 administrative portals, and Microsoft SQL Server (MSSQL). Unlike off-the-shelf monolithic ERPs that charge escalating per-seat monthly subscription taxes, Nexora hands over 100% proprietary intellectual property (IP), custom domain models, and unrestricted user licensing. Your organization owns the asset outright with tailored modules built specifically around your workflows.',
-        ar: 'نبني منصات الـ ERP المؤسسية المخصصة من الصفر باستخدام خدمات .NET 9 Core Web API المصغرة، وبوابات Next.js 15 الإدارية التفاعلية، وقواعد بيانات MSSQL. خلافاً لحلول الـ ERP الجاهزة التي تفرض رسوماً شهرية متصاعدة عن كل مستخدم، تسلم نيكسورا ملكية فكرية كاملة (IP) 100% للعميل مع تراخيص مستخدمين غير محدودة. تمتلك شركتك المنظومة بالكامل مع وحدات مصممة خصيصاً لتفاصيل عملياتك.'
+        en: 'We engineer mission-critical Web ERP platforms from the ground up using .NET 9 Core Web API microservices, React 19 / Next.js 15 administrative portals, and Microsoft SQL Server (MSSQL), alongside enterprise Odoo ERP deployments. Unlike off-the-shelf monolithic ERPs that charge escalating per-seat monthly subscription taxes, CodesNStack hands over 100% proprietary intellectual property (IP), custom domain models, and unrestricted user licensing.',
+        ar: 'نبني منصات الـ ERP المؤسسية المخصصة من الصفر باستخدام خدمات .NET 9 Core Web API المصغرة، وبوابات Next.js 15 الإدارية التفاعلية، وقواعد بيانات MSSQL إلى جانب أنظمة Odoo ERP. خلافاً لحلول الـ ERP الجاهزة التي تفرض رسوماً شهرية متصاعدة عن كل مستخدم، تسلم CodesNStack ملكية فكرية كاملة (IP) 100% للعميل مع تراخيص مستخدمين غير محدودة.'
       },
       highlights: {
         en: [
@@ -137,8 +137,8 @@ export const WhyChooseUs: React.FC = () => {
         ar: 'هل نحتاج لتوظيف شركات مختلفة لتطوير الويب والجوال والسيرفرات السحابية؟'
       },
       answer: {
-        en: 'No. Nexora operates as a unified, full-cycle software engineering house. Our core capabilities span high-velocity Next.js 15 SSR web portals, native iOS (Swift/SwiftUI), native Android (Kotlin), and Flutter cross-platform applications, supported by automated Docker/Kubernetes cloud orchestration on AWS, Azure, and Neon PostgreSQL. You get one accountable partner for the entire technology lifecycle.',
-        ar: 'لا إطلاقاً. نيكسورا بيت برمجيات متكامل يغطي كافة المراحل تحت سقف واحد. قدراتنا تشمل بوابات Next.js 15 السريعة، وتطبيقات الجوال الأصيلة بـ Swift للآيفون و Kotlin للأندرويد وفلاتر، إلى جانب إدارة السيرفرات السحابية بـ Docker و Kubernetes على AWS و Azure و Neon PostgreSQL. شريك واحد موثوق لكافة احتياجاتك التقنية.'
+        en: 'No. CodesNStack operates as a unified, full-cycle software engineering house. Our core capabilities span Custom Web ERPs, Odoo ERP, high-velocity Next.js 15 SSR web portals, native iOS (Swift/SwiftUI), native Android (Kotlin), and Flutter cross-platform applications, supported by automated Docker/Kubernetes cloud orchestration on AWS, Azure, and Neon PostgreSQL.',
+        ar: 'لا إطلاقاً. CodesNStack بيت برمجيات متكامل يغطي كافة المراحل تحت سقف واحد. قدراتنا تشمل أنظمة ERP المخصصة و Odoo ERP وبوابات Next.js 15 السريعة، وتطبيقات الجوال الأصيلة بـ Swift للآيفون و Kotlin للأندرويد وفلاتر، إلى جانب إدارة السيرفرات السحابية بـ Docker و Kubernetes على AWS و Azure و Neon PostgreSQL.'
       },
       highlights: {
         en: [
@@ -221,8 +221,8 @@ export const WhyChooseUs: React.FC = () => {
         ar: 'كيف تقارن تكلفة البرمجيات المخصصة باشتراكات الـ SaaS الجاهزة سنوياً؟'
       },
       answer: {
-        en: 'Generic SaaS tools charge recurring per-user licenses that balloon into tens of thousands of dollars annually while locking your workflows into rigid templates. Nexora builds custom, owned software assets with zero recurring per-seat licensing fees. You invest once in proprietary enterprise software that scales infinitely with your business.',
-        ar: 'برمجيات SaaS الجاهزة تفرض اشتراكات شهرية متزايدة عن كل مستخدم تكلف الشركات مبالغ طائلة سنوياً مع فرض قوالب جامدة لا تلائم طبيعة عملك. في نيكسورا نبني أصولاً برمجية مملوكة بالكامل لشركتك بدون أي رسوم اشتراك على عدد الموظفين، مما يحقق وفورات مالية ضخمة واستقلالية تشغيلية مطلقة.'
+        en: 'Generic SaaS tools charge recurring per-user licenses that balloon into tens of thousands of dollars annually while locking your workflows into rigid templates. CodesNStack builds custom, owned software assets with zero recurring per-seat licensing fees. You invest once in proprietary enterprise software that scales infinitely with your business.',
+        ar: 'برمجيات SaaS الجاهزة تفرض اشتراكات شهرية متزايدة عن كل مستخدم تكلف الشركات مبالغ طائلة سنوياً مع فرض قوالب جامدة لا تلائم طبيعة عملك. في CodesNStack نبني أصولاً برمجية مملوكة بالكامل لشركتك بدون أي رسوم اشتراك على عدد الموظفين، مما يحقق وفورات مالية ضخمة واستقلالية تشغيلية مطلقة.'
       },
       highlights: {
         en: [
@@ -271,7 +271,7 @@ export const WhyChooseUs: React.FC = () => {
           <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-indigo-50 dark:bg-indigo-950/70 border border-indigo-200 dark:border-indigo-500/30 text-xs font-semibold text-indigo-700 dark:text-sky-400 mb-3 sm:mb-4 shadow-xs">
             <Sparkles className="w-3.5 h-3.5 text-indigo-600 dark:text-sky-400" />
             <span>
-              {language === 'ar' ? 'لماذا تختار نيكسورا للأنظمة؟' : 'Why Choose Nexora Systems'}
+              {language === 'ar' ? 'لماذا تختار CodesNStack؟' : 'Why Choose CodesNStack'}
             </span>
           </div>
           <h2 className="text-2xl sm:text-4xl lg:text-5xl font-black text-slate-900 dark:text-white tracking-tight leading-tight mb-3 sm:mb-4 font-heading">

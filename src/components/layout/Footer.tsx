@@ -1,6 +1,6 @@
 import React from 'react';
 import { useLanguage } from '../../context/LanguageContext';
-import { NexoraLogo } from '../common/NexoraLogo';
+import { CodesNStackLogo } from '../common/CodesNStackLogo';
 import { ShieldCheck } from 'lucide-react';
 import type { AppView } from './Navbar';
 
@@ -35,7 +35,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
           {/* Brand Info (2 cols) */}
           <div className="lg:col-span-2 space-y-4">
             <div onClick={() => handleSubpageClick('website')} className="cursor-pointer">
-              <NexoraLogo size="md" />
+              <CodesNStackLogo size="md" />
             </div>
             <p className="text-slate-600 dark:text-slate-400 text-xs leading-relaxed max-w-sm">
               {t('footer.tagline')}
@@ -70,7 +70,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
               </li>
               <li>
                 <button onClick={() => handleLinkClick('why-us')} className="hover:text-indigo-600 dark:hover:text-sky-400 transition-colors cursor-pointer">
-                  {language === 'ar' ? 'لماذا نيكسورا؟' : 'Why Nexora'}
+                  {language === 'ar' ? 'لماذا CodesNStack؟' : 'Why CodesNStack'}
                 </button>
               </li>
               <li>
@@ -180,7 +180,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
         {/* Bottom Credits & Copyright */}
         <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-[11px] text-slate-500 dark:text-slate-500">
           <div>
-            © {new Date().getFullYear()} Nexora Systems Ltd. {language === 'ar' ? 'جميع الحقوق محفوظة.' : 'All rights reserved.'}
+            © {new Date().getFullYear()} CodesNStack. {language === 'ar' ? 'جميع الحقوق محفوظة.' : 'All rights reserved.'}
           </div>
           <div className="flex items-center gap-6">
             <span>Dubai • London • Muscat</span>

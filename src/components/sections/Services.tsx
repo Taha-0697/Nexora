@@ -67,7 +67,7 @@ export const Services: React.FC<ServicesProps> = ({ onSelectService }) => {
         <div className="flex flex-wrap items-center justify-center gap-1.5 sm:gap-2 mb-6 sm:mb-12">
           {[
             { id: 'all', label: t('portfolio.all') },
-            { id: 'erp', label: language === 'ar' ? 'أنظمة ERP مخصصة' : 'Custom ERP' },
+            { id: 'erp', label: language === 'ar' ? 'أنظمة Custom & Odoo ERP' : 'Custom & Odoo ERP' },
             { id: 'web', label: t('portfolio.web') },
             { id: 'mobile', label: t('portfolio.mobile') },
             { id: 'ai', label: language === 'ar' ? 'ذكاء اصطناعي (AI)' : 'AI Integrations' },

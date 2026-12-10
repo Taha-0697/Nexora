@@ -121,7 +121,7 @@ export async function withDbRetry<T>(
       }
 
       console.warn(
-        `[Nexora DB] Transient Neon connection error (attempt ${attempt + 1}/${retries + 1}), retrying in ${attempt === 0 ? '800ms' : '2000ms'}...`,
+        `[CodesNStack DB] Transient Neon connection error (attempt ${attempt + 1}/${retries + 1}), retrying in ${attempt === 0 ? '800ms' : '2000ms'}...`,
         err?.code || err?.message?.split('\n')?.[0]
       );
 

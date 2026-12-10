@@ -51,7 +51,7 @@ export const OdooEnterprisePage: React.FC<OdooEnterprisePageProps> = ({
           <p className="text-slate-600 dark:text-slate-300 text-lg sm:text-xl max-w-3xl leading-relaxed mb-8">
             {language === 'ar'
               ? 'تجاوز حدود القوالب الافتراضية. يبني مهندسونا وحدات Odoo برمجية مخصصة بالكامل، مع جسور FastAPI فائقة السرعة ومزامنة حية ثنائية الاتجاه بين PostgreSQL و Microsoft SQL Server (MSSQL) تضمن دقة السجلات المحاسبية واللوجستية.'
-              : 'Extend Odoo without breaking future upgrades. Nexora architects bespoke Python modules, FastAPI middleware, and real-time bi-directional PostgreSQL/MSSQL data synchronization for multi-entity conglomerates.'}
+              : 'Extend Odoo without breaking future upgrades. CodesNStack architects bespoke Python modules, FastAPI middleware, and real-time bi-directional PostgreSQL/MSSQL data synchronization for multi-entity conglomerates.'}
           </p>
 
           <div className="flex flex-wrap items-center gap-4">

@@ -214,10 +214,10 @@ export const Contact: React.FC<ContactProps> = ({ initialService = '' }) => {
                       Inquiry Email
                     </div>
                     <a
-                      href='mailto:solutions@nexorasystems.com'
+                      href='mailto:solutions@codesnstack.com'
                       className='text-xs sm:text-sm font-semibold text-slate-900 dark:text-white hover:text-indigo-600 dark:hover:text-sky-400'
                     >
-                      solutions@nexorasystems.com
+                      solutions@codesnstack.com
                     </a>
                   </div>
                 </div>
@@ -269,7 +269,7 @@ export const Contact: React.FC<ContactProps> = ({ initialService = '' }) => {
                   <span>
                     {language === 'ar'
                       ? 'ضمانات نيكسورا الهندسية'
-                      : 'Nexora Engineering Guarantees'}
+                      : 'CodesNStack Engineering Guarantees'}
                   </span>
                 </div>
                 <p className='text-[10px] sm:text-[11px] text-slate-600 dark:text-slate-400 leading-normal'>

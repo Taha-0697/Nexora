@@ -44,44 +44,44 @@ const INITIAL_ACCOUNTS: PlatformAccountConnection[] = [
   {
     id: 'conn-google',
     platform: 'Google Ads',
-    accountName: 'Nexora Systems Global (Search & Demand Gen)',
+    accountName: 'CodesNStack Global (Search & Demand Gen)',
     accountId: '824-910-4491',
     status: 'connected',
     lastSyncedAt: '3 mins ago',
-    webhookUrl: 'https://api.nexora.io/v1/webhooks/google-ads',
+    webhookUrl: 'https://api.codesnstack.com/v1/webhooks/google-ads',
     apiKeyMasked: 'AIzaSyD984••••••••••••••••382kL',
     developerToken: 'dev-tok-98402941-nx'
   },
   {
     id: 'conn-meta',
     platform: 'Meta Ads',
-    accountName: 'Nexora Systems (Facebook & Instagram Business)',
+    accountName: 'CodesNStack (Facebook & Instagram Business)',
     accountId: 'act_94820194820',
     status: 'connected',
     lastSyncedAt: '12 mins ago',
-    webhookUrl: 'https://api.nexora.io/v1/webhooks/meta-conversions',
+    webhookUrl: 'https://api.codesnstack.com/v1/webhooks/meta-conversions',
     apiKeyMasked: 'EAAG9824••••••••••••••••ZAd10',
     developerToken: 'graph-api-v20.0'
   },
   {
     id: 'conn-linkedin',
     platform: 'LinkedIn',
-    accountName: 'Nexora Systems Official Page (B2B Enterprise)',
+    accountName: 'CodesNStack Official Page (B2B Enterprise)',
     accountId: 'urn:li:organization:8492041',
     status: 'connected',
     lastSyncedAt: '1 hour ago',
-    webhookUrl: 'https://api.nexora.io/v1/webhooks/linkedin-leads',
+    webhookUrl: 'https://api.codesnstack.com/v1/webhooks/linkedin-leads',
     apiKeyMasked: 'AQVz••••••••••••••••09Lp',
     developerToken: 'linkedin-marketing-developer'
   },
   {
     id: 'conn-x',
     platform: 'X',
-    accountName: '@NexoraSystems (X Ads & Developer API v2)',
+    accountName: '@CodesNStackSystems (X Ads & Developer API v2)',
     accountId: 'x-ad-account-583091',
     status: 'connected',
     lastSyncedAt: '25 mins ago',
-    webhookUrl: 'https://api.nexora.io/v1/webhooks/x-campaigns',
+    webhookUrl: 'https://api.codesnstack.com/v1/webhooks/x-campaigns',
     apiKeyMasked: 'Bearer AAAAAAAAAAAAAAAAAAAA••••••••3a9f',
     developerToken: 'x-api-v2-developer'
   }
@@ -94,10 +94,10 @@ const INITIAL_POSTS: SocialAdPost[] = [
     title: 'Custom ERP vs Generic SaaS Case Study',
     platforms: ['Google Ads', 'LinkedIn', 'X'],
     headline: 'Why High-Growth Logistics Firms in Dubai Replaced Monolithic ERP with .NET Core & Next.js',
-    copy: 'Legacy ERP bottlenecks cost enterprise operations 35% in wasted processing cycles. Nexora architected a bi-directional custom ERP with sub-30ms API response and automated ZATCA invoicing. Discover the technical architecture breakdown.',
+    copy: 'Legacy ERP bottlenecks cost enterprise operations 35% in wasted processing cycles. CodesNStack architected a bi-directional custom ERP with sub-30ms API response and automated ZATCA invoicing. Discover the technical architecture breakdown.',
     mediaUrl: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1200&q=80',
     ctaText: 'Read Architecture Case Study',
-    targetUrl: 'https://nexora.io/#casestudies',
+    targetUrl: 'https://codesnstack.com/#casestudies',
     status: 'published',
     createdAt: 'Yesterday at 3:15 PM'
   },
@@ -106,10 +106,10 @@ const INITIAL_POSTS: SocialAdPost[] = [
     title: 'Q3 Enterprise Architecture Audit Promo',
     platforms: ['Meta Ads', 'LinkedIn', 'Google Ads'],
     headline: 'Zero-Debt Software Modernization for Mid-Market Enterprises',
-    copy: 'Migrate mission-critical business logic to modern microservices without disrupting live workflows. Book a senior engineering architecture review with Nexora.',
+    copy: 'Migrate mission-critical business logic to modern microservices without disrupting live workflows. Book a senior engineering architecture review with CodesNStack.',
     mediaUrl: 'https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&w=1200&q=80',
     ctaText: 'Claim Free Audit',
-    targetUrl: 'https://nexora.io/#estimator',
+    targetUrl: 'https://codesnstack.com/#estimator',
     status: 'scheduled',
     scheduledFor: 'Tomorrow, 09:00 AM UTC',
     createdAt: 'Today at 10:45 AM'
@@ -150,7 +150,7 @@ export const OmnichannelMarketingHub: React.FC<OmnichannelMarketingHubProps> = (
   // Account Connections State
   const [accounts, setAccounts] = useState<PlatformAccountConnection[]>(() => {
     try {
-      const saved = localStorage.getItem('nexora_marketing_accounts');
+      const saved = localStorage.getItem('codesnstack_marketing_accounts');
       return saved ? JSON.parse(saved) : INITIAL_ACCOUNTS;
     } catch {
       return INITIAL_ACCOUNTS;
@@ -166,10 +166,10 @@ export const OmnichannelMarketingHub: React.FC<OmnichannelMarketingHubProps> = (
     title: 'Custom ERP & Cloud Modernization Spotlight',
     platforms: ['Google Ads', 'Meta Ads', 'LinkedIn', 'X'],
     headline: 'Engineering High-Performance Web ERPs & Scalable Cloud Portals',
-    copy: 'Stop paying per-seat subscriptions for rigid SaaS. Nexora engineers custom .NET Core and React enterprise platforms built specifically around your workflows, with direct database sync and bank-grade security.',
+    copy: 'Stop paying per-seat subscriptions for rigid SaaS. CodesNStack engineers custom .NET Core and React enterprise platforms built specifically around your workflows, with direct database sync and bank-grade security.',
     mediaUrl: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1200&q=80',
     ctaText: 'Book Architecture Review',
-    targetUrl: 'https://nexora.io/#estimator',
+    targetUrl: 'https://codesnstack.com/#estimator',
     isScheduled: false,
     scheduledDateTime: '2026-11-22T10:00'
   });
@@ -180,7 +180,7 @@ export const OmnichannelMarketingHub: React.FC<OmnichannelMarketingHubProps> = (
 
   const [postsList, setPostsList] = useState<SocialAdPost[]>(() => {
     try {
-      const saved = localStorage.getItem('nexora_marketing_posts');
+      const saved = localStorage.getItem('codesnstack_marketing_posts');
       return saved ? JSON.parse(saved) : INITIAL_POSTS;
     } catch {
       return INITIAL_POSTS;
@@ -213,7 +213,7 @@ export const OmnichannelMarketingHub: React.FC<OmnichannelMarketingHubProps> = (
               developerToken: c.developerToken,
             }));
             setAccounts(mapped);
-            localStorage.setItem('nexora_marketing_accounts', JSON.stringify(mapped));
+            localStorage.setItem('codesnstack_marketing_accounts', JSON.stringify(mapped));
           }
         }
 
@@ -228,13 +228,13 @@ export const OmnichannelMarketingHub: React.FC<OmnichannelMarketingHubProps> = (
               copy: p.content,
               mediaUrl: p.mediaUrl || '',
               ctaText: p.ctaLabel || 'Learn More',
-              targetUrl: p.ctaUrl || 'https://nexora.io',
+              targetUrl: p.ctaUrl || 'https://codesnstack.com',
               status: p.status || 'draft',
               scheduledFor: p.scheduledAt ? new Date(p.scheduledAt).toISOString().slice(0, 16) : undefined,
               createdAt: p.createdAt ? new Date(p.createdAt).toLocaleDateString() : 'Recent',
             }));
             setPostsList(mappedPosts);
-            localStorage.setItem('nexora_marketing_posts', JSON.stringify(mappedPosts));
+            localStorage.setItem('codesnstack_marketing_posts', JSON.stringify(mappedPosts));
           }
         }
 
@@ -282,7 +282,7 @@ export const OmnichannelMarketingHub: React.FC<OmnichannelMarketingHubProps> = (
     const nextStatus = target?.status === 'connected' ? 'disconnected' : 'connected';
     const updated = accounts.map(acc => (acc.id === id ? { ...acc, status: nextStatus as 'connected' | 'disconnected' } : acc));
     setAccounts(updated);
-    localStorage.setItem('nexora_marketing_accounts', JSON.stringify(updated));
+    localStorage.setItem('codesnstack_marketing_accounts', JSON.stringify(updated));
     showNotification('Account connection status updated in Neon DB.');
 
     if (target) {
@@ -310,7 +310,7 @@ export const OmnichannelMarketingHub: React.FC<OmnichannelMarketingHubProps> = (
   const handleSaveConnectionConfig = (updated: PlatformAccountConnection) => {
     const list = accounts.map(a => (a.id === updated.id ? updated : a));
     setAccounts(list);
-    localStorage.setItem('nexora_marketing_accounts', JSON.stringify(list));
+    localStorage.setItem('codesnstack_marketing_accounts', JSON.stringify(list));
     setSelectedConnectionModal(null);
     showNotification(`${updated.platform} credentials and webhook updated in Neon DB.`);
 
@@ -379,7 +379,7 @@ export const OmnichannelMarketingHub: React.FC<OmnichannelMarketingHubProps> = (
 
     const updated = [newPost, ...postsList];
     setPostsList(updated);
-    localStorage.setItem('nexora_marketing_posts', JSON.stringify(updated));
+    localStorage.setItem('codesnstack_marketing_posts', JSON.stringify(updated));
 
     fetch('/api/marketing/posts', {
       method: 'POST',
@@ -1037,11 +1037,11 @@ export const OmnichannelMarketingHub: React.FC<OmnichannelMarketingHubProps> = (
                     <div className="flex items-center gap-1.5 text-[11px] text-slate-500">
                       <span className="font-bold text-slate-900 dark:text-white text-xs">Sponsored</span>
                       <span>•</span>
-                      <span className="text-slate-600 dark:text-slate-400 font-mono text-[10px]">https://nexora.io/solutions › custom-erp</span>
+                      <span className="text-slate-600 dark:text-slate-400 font-mono text-[10px]">https://codesnstack.com/solutions › custom-erp</span>
                     </div>
 
                     <h4 className="text-base font-medium text-[#1a0dab] dark:text-[#8ab4f8] hover:underline cursor-pointer leading-snug">
-                      {composerForm.headline || 'Custom Web ERP & Enterprise Software | Nexora Systems'}
+                      {composerForm.headline || 'Custom Web ERP & Enterprise Software | CodesNStack'}
                     </h4>
 
                     <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
@@ -1069,7 +1069,7 @@ export const OmnichannelMarketingHub: React.FC<OmnichannelMarketingHubProps> = (
                         </div>
                         <div>
                           <div className="text-xs font-bold text-slate-900 dark:text-white flex items-center gap-1">
-                            <span>Nexora Systems</span>
+                            <span>CodesNStack</span>
                             <span className="text-sky-500">●</span>
                           </div>
                           <span className="text-[10px] text-slate-400">Sponsored • 🌐</span>
@@ -1098,7 +1098,7 @@ export const OmnichannelMarketingHub: React.FC<OmnichannelMarketingHubProps> = (
                     <div className="p-3 bg-slate-50 dark:bg-slate-900 flex items-center justify-between border-t border-slate-200 dark:border-slate-800">
                       <div className="max-w-[70%]">
                         <span className="text-[10px] font-mono uppercase text-slate-400 block truncate">
-                          nexora.io
+                          codesnstack.com
                         </span>
                         <span className="text-xs font-bold text-slate-900 dark:text-white block truncate">
                           {composerForm.headline}
@@ -1124,7 +1124,7 @@ export const OmnichannelMarketingHub: React.FC<OmnichannelMarketingHubProps> = (
                       </div>
                       <div>
                         <div className="text-xs font-bold text-slate-900 dark:text-white flex items-center gap-1">
-                          <span>Nexora Systems</span>
+                          <span>CodesNStack</span>
                           <span className="text-[10px] text-slate-400 font-normal">• Promoted</span>
                         </div>
                         <span className="text-[10px] text-slate-400">Enterprise Software House • Custom Web ERPs & Cloud</span>
@@ -1156,7 +1156,7 @@ export const OmnichannelMarketingHub: React.FC<OmnichannelMarketingHubProps> = (
                         <span className="text-xs font-bold text-slate-900 dark:text-white block truncate">
                           {composerForm.headline}
                         </span>
-                        <span className="text-[10px] text-slate-400 font-mono">nexora.io/solutions</span>
+                        <span className="text-[10px] text-slate-400 font-mono">codesnstack.com/solutions</span>
                       </div>
                       <button
                         type="button"
@@ -1177,8 +1177,8 @@ export const OmnichannelMarketingHub: React.FC<OmnichannelMarketingHubProps> = (
                       </div>
                       <div className="flex-1">
                         <div className="flex items-center gap-1.5 text-xs">
-                          <span className="font-bold">Nexora Systems</span>
-                          <span className="text-slate-400">@NexoraSystems</span>
+                          <span className="font-bold">CodesNStack</span>
+                          <span className="text-slate-400">@CodesNStackSystems</span>
                           <span className="text-slate-500">·</span>
                           <span className="text-[10px] text-slate-400 font-mono">Ad</span>
                         </div>
@@ -1197,7 +1197,7 @@ export const OmnichannelMarketingHub: React.FC<OmnichannelMarketingHubProps> = (
                           className="w-full aspect-[1.91/1] object-cover"
                         />
                         <div className="p-2.5">
-                          <span className="text-[10px] text-slate-400 font-mono block">nexora.io</span>
+                          <span className="text-[10px] text-slate-400 font-mono block">codesnstack.com</span>
                           <span className="text-xs font-bold text-white block mt-0.5 truncate">
                             {composerForm.headline}
                           </span>

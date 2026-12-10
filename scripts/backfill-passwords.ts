@@ -29,7 +29,7 @@ async function run() {
         updatedCount++;
       } else if (member.password) {
         console.log(`Password already hashed for: ${member.email || member.name}`);
-      } else if (member.email === 'admin@nexora.io') {
+      } else if (member.email === 'admin@codesnstack.io') {
         console.log(`Setting default hashed password for root admin.`);
         const hashedPassword = await bcrypt.hash('admin2026!', 10);
         await prisma.teamMember.update({

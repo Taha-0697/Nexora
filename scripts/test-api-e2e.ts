@@ -35,11 +35,11 @@ async function testAppEndToEnd() {
     titleEn: 'End-to-End Live Verification Portal',
     titleAr: 'بوابة التحقق المباشر الشاملة',
     category: 'CLOUD',
-    clientName: 'Nexora Systems GCC',
+    clientName: 'CodesNStack GCC',
     region: 'Dubai, UAE',
     imageUrl: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1200&q=80',
     hasLiveDemo: true,
-    liveDemoUrl: 'https://nexora.io',
+    liveDemoUrl: 'https://codesnstack.io',
     techStack: ['Neon PostgreSQL', 'Prisma', 'React', 'Vite'],
   };
   const postRes = await fetch(`${baseUrl}/api/projects`, {
@@ -65,7 +65,7 @@ async function testAppEndToEnd() {
 
   // 5. STORAGE UPLOAD (/api/storage/upload) - Tests uploading to Neon Object Storage
   console.log('▶ [TEST 5] Calling POST /api/storage/upload ...');
-  const sampleBase64 = Buffer.from('Nexora Live Object Storage Verification Asset').toString('base64');
+  const sampleBase64 = Buffer.from('CodesNStack Live Object Storage Verification Asset').toString('base64');
   const uploadRes = await fetch(`${baseUrl}/api/storage/upload`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },

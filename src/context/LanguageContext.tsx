@@ -26,8 +26,8 @@ const translations: Record<string, { en: string; ar: string }> = {
   'hero.titleHighlight': { en: 'Digital Infrastructure', ar: 'المستقبل الرقمي' },
   'hero.titleLine2': { en: '& Enterprise Software', ar: 'وأنظمة المؤسسات الكبرى' },
   'hero.sub': {
-    en: 'Nexora Systems engineers mission-critical solutions across Odoo ERP, 24/7 cloud server administration, high-throughput web portals, and native iOS & Android applications.',
-    ar: 'تقدم نيكسورا للأنظمة حلولاً برمجية متقدمة تشمل أنظمة أودو لتخطيط الموارد (ERP)، وإدارة السيرفرات والبنى السحابية 24/7، وتطبيقات الجوال الأصلية، ومنصات الويب عالية الأداء.'
+    en: 'CodesNStack engineers mission-critical solutions across Custom ERP, Odoo ERP, 24/7 cloud server administration, high-throughput web portals, and native iOS & Android applications.',
+    ar: 'تقدم CodesNStack حلولاً برمجية متقدمة تشمل أنظمة ERP المخصصة و Odoo ERP، وإدارة السيرفرات والبنى السحابية 24/7، وتطبيقات الجوال الأصلية، ومنصات الويب عالية الأداء.'
   },
   'hero.ctaServices': { en: 'Explore Capabilities', ar: 'استكشف خدماتنا' },
   'hero.ctaEstimator': { en: 'Calculate Project Cost', ar: 'احسب تكلفة مشروعك' },
@@ -114,7 +114,7 @@ const translations: Record<string, { en: string; ar: string }> = {
   'contact.success': { en: 'Inquiry Submitted Successfully! Our engineering team will contact you within 4 hours.', ar: 'تم إرسال طلبك بنجاح! سيتواصل معك مهندسونا في غضون 4 ساعات.' },
 
   // Admin
-  'admin.title': { en: 'Nexora Systems Command Center', ar: 'مركز إدارة نيكسورا للأنظمة' },
+  'admin.title': { en: 'CodesNStack Command Center', ar: 'مركز إدارة CodesNStack' },
   'admin.passcode': { en: 'Enter Admin Passcode', ar: 'أدخل كلمة مرور الإدارة' },
   'admin.login': { en: 'Authenticate', ar: 'تسجيل الدخول' },
   'admin.logout': { en: 'Sign Out', ar: 'تسجيل الخروج' },
@@ -127,7 +127,7 @@ const translations: Record<string, { en: string; ar: string }> = {
   'admin.resetData': { en: 'Reset to Factory Seed Data', ar: 'استعادة البيانات الافتراضية' },
 
   // Footer
-  'footer.rights': { en: 'All rights reserved. Nexora Systems Technologies Inc.', ar: 'جميع الحقوق محفوظة. شركة نيكسورا سيستمز للتقنية.' },
+  'footer.rights': { en: 'All rights reserved. CodesNStack Technologies Inc.', ar: 'جميع الحقوق محفوظة. شركة CodesNStack للتقنية.' },
   'footer.tagline': { en: 'Full-Spectrum Software Engineering, Cloud Architecture & Enterprise ERPs.', ar: 'هندسة برمجيات متكاملة، بنى سحابية وأنظمة مؤسسية متطورة.' }
 };
 
@@ -135,7 +135,7 @@ const LanguageContext = createContext<LanguageContextType | undefined>(undefined
 
 export const LanguageProvider: React.FC<{ children: ReactNode }> = ({ children }) => {
   const [language, setLanguageState] = useState<Language>(() => {
-    const saved = localStorage.getItem('nexora_lang');
+    const saved = localStorage.getItem('codesnstack_lang');
     return (saved === 'ar' || saved === 'en') ? saved : 'en';
   });
 
@@ -144,7 +144,7 @@ export const LanguageProvider: React.FC<{ children: ReactNode }> = ({ children }
   useEffect(() => {
     document.documentElement.lang = language;
     document.documentElement.dir = direction;
-    localStorage.setItem('nexora_lang', language);
+    localStorage.setItem('codesnstack_lang', language);
   }, [language, direction]);
 
   const setLanguage = (lang: Language) => {

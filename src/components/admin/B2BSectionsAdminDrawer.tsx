@@ -293,7 +293,7 @@ export const B2BSectionsAdminDrawer: React.FC<B2BSectionsAdminDrawerProps> = ({
   };
 
   const handleResetDefaults = () => {
-    if (window.confirm('Reset Logo Marquee and Case Studies to default Nexora Systems enterprise data? This will restore original client logos and case studies.')) {
+    if (window.confirm('Reset Logo Marquee and Case Studies to default CodesNStack enterprise data? This will restore original client logos and case studies.')) {
       resetB2BSectionsToDefault();
       showToast('Reset all B2B section data to defaults.');
     }
@@ -320,7 +320,7 @@ export const B2BSectionsAdminDrawer: React.FC<B2BSectionsAdminDrawerProps> = ({
             </div>
             <div>
               <h2 className="text-lg font-bold text-slate-900 dark:text-white leading-tight">
-                Nexora B2B CMS Console
+                CodesNStack B2B CMS Console
               </h2>
               <p className="text-xs text-[#475569] dark:text-slate-400">
                 Live editor for Marquee logos & Selected Work case studies
@@ -758,7 +758,7 @@ export const B2BSectionsAdminDrawer: React.FC<B2BSectionsAdminDrawerProps> = ({
                       required
                       value={caseStudyForm.summary}
                       onChange={e => setCaseStudyForm({ ...caseStudyForm, summary: e.target.value })}
-                      placeholder="Describe the operational challenge and the technical solution delivered by Nexora..."
+                      placeholder="Describe the operational challenge and the technical solution delivered by CodesNStack..."
                       className="w-full px-3 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs text-slate-900 dark:text-white leading-relaxed resize-none"
                     />
                   </div>
@@ -1081,11 +1081,11 @@ export const B2BSectionsAdminDrawer: React.FC<B2BSectionsAdminDrawerProps> = ({
                 </div>
               </div>
 
-              {/* Reset to Default Nexora Data */}
+              {/* Reset to Default CodesNStack Data */}
               <div className="p-5 rounded-2xl bg-rose-50 dark:bg-rose-950/30 border border-rose-200 dark:border-rose-900/50 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
                 <div>
                   <h4 className="font-bold text-xs text-rose-900 dark:text-rose-200">
-                    Reset to Default Nexora Data
+                    Reset to Default CodesNStack Data
                   </h4>
                   <p className="text-[11px] text-rose-700 dark:text-rose-300 mt-0.5">
                     Restores the initial 9 verified client enterprise logos and 4 core ERP case studies.

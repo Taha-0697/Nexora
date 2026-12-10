@@ -215,7 +215,7 @@ export const Portfolio: React.FC<PortfolioProps> = ({ onBookDemo }) => {
             <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
               {language === 'ar'
                 ? 'لم يتم تسجيل أي مشاريع بعد في قاعدة البيانات. يمكنك إضافة مشاريع جديدة بسهولة عبر لوحة التحكم.'
-                : 'No client deliverables are currently registered in the database. New projects can be added directly via the Nexora Command Center.'}
+                : 'No client deliverables are currently registered in the database. New projects can be added directly via the CodesNStack Command Center.'}
             </p>
           </div>
         ) : (
@@ -370,7 +370,7 @@ export const Portfolio: React.FC<PortfolioProps> = ({ onBookDemo }) => {
                               if (onBookDemo) {
                                 onBookDemo(project);
                               } else {
-                                window.dispatchEvent(new CustomEvent('nexora_book_demo', { detail: { project } }));
+                                window.dispatchEvent(new CustomEvent('codesnstack_book_demo', { detail: { project } }));
                               }
                             }}
                             className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-gradient-to-r from-indigo-600 via-blue-600 to-sky-500 hover:from-indigo-500 hover:to-sky-400 text-white text-xs font-bold transition-all shadow-md shadow-indigo-600/20 hover:scale-[1.02] active:scale-95 cursor-pointer"
@@ -536,7 +536,7 @@ export const Portfolio: React.FC<PortfolioProps> = ({ onBookDemo }) => {
                   const projectId = selectedProject.id;
                   setSelectedProject(null);
                   window.dispatchEvent(
-                    new CustomEvent('nexora_open_case_study', { detail: { projectId } })
+                    new CustomEvent('codesnstack_open_case_study', { detail: { projectId } })
                   );
                 }}
                 className="px-5 py-2.5 rounded-xl bg-indigo-50 dark:bg-sky-500/10 border border-indigo-200 dark:border-sky-500/30 text-indigo-700 dark:text-sky-300 font-bold text-xs flex items-center gap-2 transition-all hover:bg-indigo-100 dark:hover:bg-sky-500/20 cursor-pointer"
@@ -567,7 +567,7 @@ export const Portfolio: React.FC<PortfolioProps> = ({ onBookDemo }) => {
                     if (onBookDemo) {
                       onBookDemo(proj);
                     } else {
-                      window.dispatchEvent(new CustomEvent('nexora_book_demo', { detail: { project: proj } }));
+                      window.dispatchEvent(new CustomEvent('codesnstack_book_demo', { detail: { project: proj } }));
                     }
                   }}
                   className="px-5 py-2.5 rounded-xl bg-gradient-to-r from-indigo-600 via-blue-600 to-sky-500 hover:from-indigo-500 hover:to-sky-400 text-white font-bold text-xs flex items-center gap-2 transition-all shadow-md shadow-indigo-600/20 hover:scale-[1.02] cursor-pointer"

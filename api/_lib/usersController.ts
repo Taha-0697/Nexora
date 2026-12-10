@@ -84,7 +84,7 @@ export async function ensureRootSuperAdmin(): Promise<void> {
           },
         })
       );
-      console.log('[Nexora] Seeded root Super Admin with bcrypt hash into TeamMember table.');
+      console.log('[CodesNStack] Seeded root Super Admin with bcrypt hash into TeamMember table.');
     } else if (existing.password && !isBcryptHash(existing.password)) {
       const upgradedHash = await hashPassword(existing.password);
       await withTimeout(
@@ -93,10 +93,10 @@ export async function ensureRootSuperAdmin(): Promise<void> {
           data: { password: upgradedHash },
         })
       );
-      console.log('[Nexora] Upgraded root Super Admin plaintext password to secure bcrypt hash.');
+      console.log('[CodesNStack] Upgraded root Super Admin plaintext password to secure bcrypt hash.');
     }
   } catch (err: any) {
-    console.error('[Nexora] ensureRootSuperAdmin error:', err.message);
+    console.error('[CodesNStack] ensureRootSuperAdmin error:', err.message);
   }
 }
 
@@ -291,9 +291,9 @@ export async function authenticateUser(email: string, password: string): Promise
         where: { id: member.id },
         data: { password: newHash },
       });
-      console.log(`[Nexora Auth] Auto-upgraded password for ${normalizedEmail} to bcrypt hash.`);
+      console.log(`[CodesNStack Auth] Auto-upgraded password for ${normalizedEmail} to bcrypt hash.`);
     } catch (err: any) {
-      console.warn('[Nexora Auth] Auto-upgrade password warning:', err.message);
+      console.warn('[CodesNStack Auth] Auto-upgrade password warning:', err.message);
     }
   }
 

@@ -174,7 +174,7 @@ export const TrustedByMarquee: React.FC = () => {
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8" dir={language === 'ar' ? 'rtl' : 'ltr'}>
         
-        {/* Section Header with Nexora's Indigo-to-Sky Vertical Accent Bar */}
+        {/* Section Header with CodesNStack's Indigo-to-Sky Vertical Accent Bar */}
         <div className="flex items-center justify-between gap-4 mb-8 sm:mb-10">
           <div className="flex items-center gap-3.5 sm:gap-4">
             {/* 4px vertical accent bar */}

@@ -2,7 +2,7 @@ import bcrypt from 'bcryptjs';
 import crypto from 'node:crypto';
 
 const SALT_ROUNDS = 10;
-export const SESSION_COOKIE_NAME = 'nexora_session';
+export const SESSION_COOKIE_NAME = 'codesnstack_session';
 const SESSION_TTL_MS = 24 * 60 * 60 * 1000; // 24 hours
 
 function getSessionSecret(): string {
@@ -11,7 +11,7 @@ function getSessionSecret(): string {
   }
   return crypto
     .createHash('sha256')
-    .update(process.env.DATABASE_URL || 'nexora-ephemeral-session-key')
+    .update(process.env.DATABASE_URL || 'codesnstack-ephemeral-session-key')
     .digest('hex');
 }
 

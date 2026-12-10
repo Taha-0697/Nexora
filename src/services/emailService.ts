@@ -345,7 +345,7 @@ export const sendContactEmail = async (
   };
 
   return dispatchToBothTemplates(
-    buildTemplateParams({ ...baseInput, toName: 'Nexora Systems Team' }),
+    buildTemplateParams({ ...baseInput, toName: 'CodesNStack Team' }),
     buildTemplateParams({ ...baseInput, toName: formData.name.trim() })
   );
 };
@@ -397,7 +397,7 @@ export const sendCostEstimateEmail = async (
   return dispatchToBothTemplates(
     buildTemplateParams({
       ...baseInput,
-      toName: 'Nexora Systems Lead Architects',
+      toName: 'CodesNStack Lead Architects',
     }),
     buildTemplateParams({ ...baseInput, toName: formData.name.trim() })
   );
@@ -418,8 +418,8 @@ export const sendAdminOtpEmail = async (email: string, otpCode: string): Promise
   try {
     const params = {
       to_email: email,
-      to_name: 'Nexora Administrator',
-      subject: 'Your Nexora Command Center Verification Code',
+      to_name: 'CodesNStack Administrator',
+      subject: 'Your CodesNStack Command Center Verification Code',
       message: `Your single-use 6-digit verification code is: ${otpCode}\n\nThis code is valid for 10 minutes. If you did not request this verification, please contact your security team immediately.`,
       otp_code: otpCode,
     };

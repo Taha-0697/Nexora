@@ -69,7 +69,7 @@ export const CaseStudiesPage: React.FC<CaseStudiesPageProps> = ({
           </h1>
 
           <p className="text-slate-600 dark:text-slate-300 text-lg sm:text-xl max-w-3xl leading-relaxed mb-8">
-            Explore verified engineering achievements delivered by Nexora Systems across bespoke .NET 9 Web ERPs, bidirectional Odoo 17 pipelines, native mobile telematics, and zero-downtime database migrations.
+            Explore verified engineering achievements delivered by CodesNStack across bespoke .NET 9 Web ERPs, bidirectional Odoo 17 pipelines, native mobile telematics, and zero-downtime database migrations.
           </p>
 
           <div className="flex flex-wrap items-center gap-4">
@@ -285,7 +285,7 @@ export const CaseStudiesPage: React.FC<CaseStudiesPageProps> = ({
 
             <div className="space-y-4">
               <h4 className="font-bold text-sm text-slate-900 dark:text-white uppercase font-mono tracking-wider">
-                Operational Problem & Nexora Technical Solution:
+                Operational Problem &amp; CodesNStack Technical Solution:
               </h4>
               <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
                 {activeModalStudy.summary}

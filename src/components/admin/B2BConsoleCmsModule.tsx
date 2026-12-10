@@ -417,7 +417,7 @@ export const B2BConsoleCmsModule: React.FC = () => {
   };
 
   const handleResetDefaults = () => {
-    if (window.confirm('Reset Logo Marquee and Case Studies to default Nexora Systems enterprise data? This will restore original client logos and 7 service case studies.')) {
+    if (window.confirm('Reset Logo Marquee and Case Studies to default CodesNStack enterprise data? This will restore original client logos and 7 service case studies.')) {
       resetB2BSectionsToDefault();
       showToast('Reset all B2B section data to defaults.');
     }
@@ -1009,7 +1009,7 @@ export const B2BConsoleCmsModule: React.FC = () => {
                   required
                   value={caseStudyForm.summary}
                   onChange={e => setCaseStudyForm({ ...caseStudyForm, summary: e.target.value })}
-                  placeholder="Describe the client's operational bottleneck and the high-performance architectural solution engineered by Nexora..."
+                  placeholder="Describe the client's operational bottleneck and the high-performance architectural solution engineered by CodesNStack..."
                   className="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs text-slate-900 dark:text-white leading-relaxed resize-none"
                 />
               </div>
@@ -1080,7 +1080,7 @@ export const B2BConsoleCmsModule: React.FC = () => {
                       </label>
                       <input
                         type="text"
-                        placeholder="e.g. Nexora Flow™ Enterprise Suite"
+                        placeholder="e.g. CodesNStack Flow™ Enterprise Suite"
                         value={caseStudyForm.demoProductName}
                         onChange={e => setCaseStudyForm({ ...caseStudyForm, demoProductName: e.target.value })}
                         className="w-full px-3 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white text-xs"
@@ -1092,7 +1092,7 @@ export const B2BConsoleCmsModule: React.FC = () => {
                       </label>
                       <input
                         type="text"
-                        placeholder="#demo or https://calendly.com/nexora-demo"
+                        placeholder="#demo or https://calendly.com/codesnstack-demo"
                         value={caseStudyForm.bookDemoUrl}
                         onChange={e => setCaseStudyForm({ ...caseStudyForm, bookDemoUrl: e.target.value })}
                         className="w-full px-3 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white text-xs font-mono"

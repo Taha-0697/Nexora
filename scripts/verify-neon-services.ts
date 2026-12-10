@@ -3,7 +3,7 @@ import { prisma, uploadToNeonStorage, deleteFromNeonStorage, listNeonStorageObje
 
 async function verifyAll() {
   console.log('==============================================');
-  console.log('       NEXORA — NEON SERVICES VERIFICATION    ');
+  console.log('       CODESNSTACK — NEON SERVICES VERIFICATION    ');
   console.log('==============================================\n');
 
   let allPassed = true;
@@ -74,7 +74,7 @@ async function verifyAll() {
 
     const testFileKey = `test-verify-${Date.now()}.json`;
     const testPayload = JSON.stringify({
-      system: 'Nexora Command Center',
+      system: 'CodesNStack Command Center',
       timestamp: new Date().toISOString(),
       service: 'Neon Object Storage',
     });

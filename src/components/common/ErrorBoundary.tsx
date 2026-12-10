@@ -22,7 +22,7 @@ export class ErrorBoundary extends Component<Props, State> {
   }
 
   public componentDidCatch(error: Error, errorInfo: ErrorInfo) {
-    console.error('[Nexora ErrorBoundary] Uncaught component error:', error, errorInfo);
+    console.error('[CodesNStack ErrorBoundary] Uncaught component error:', error, errorInfo);
   }
 
   public render() {

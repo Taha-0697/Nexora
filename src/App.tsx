@@ -235,7 +235,7 @@ const MainApp: React.FC = () => {
       ? (typeof project.title === 'object'
         ? (project.title[language] || project.title.en)
         : (project.title || project.titleEn || project.name))
-      : 'Nexora Flow™ Enterprise ERP Suite';
+      : 'CodesNStack Flow™ Enterprise ERP Suite';
 
     setQuotePrefill({
       isLiveDemo: true,
@@ -262,11 +262,11 @@ const MainApp: React.FC = () => {
       }
       window.scrollTo({ top: 0, behavior: 'smooth' });
     };
-    window.addEventListener('nexora_book_demo', handleDemoEvent);
-    window.addEventListener('nexora_open_case_study', handleOpenCaseStudyEvent);
+    window.addEventListener('codesnstack_book_demo', handleDemoEvent);
+    window.addEventListener('codesnstack_open_case_study', handleOpenCaseStudyEvent);
     return () => {
-      window.removeEventListener('nexora_book_demo', handleDemoEvent);
-      window.removeEventListener('nexora_open_case_study', handleOpenCaseStudyEvent);
+      window.removeEventListener('codesnstack_book_demo', handleDemoEvent);
+      window.removeEventListener('codesnstack_open_case_study', handleOpenCaseStudyEvent);
     };
   }, [handleOpenDemoModal]);
 

@@ -99,7 +99,7 @@ export const AdminPortal: React.FC<AdminPortalProps> = ({ onBackToWebsite }) => 
   // Authentication State
   const [currentUser, setCurrentUser] = useState<TeamMember | null>(() => {
     try {
-      const saved = sessionStorage.getItem('nexora_active_user');
+      const saved = sessionStorage.getItem('codesnstack_active_user');
       return saved ? JSON.parse(saved) : null;
     } catch {
       return null;
@@ -119,7 +119,7 @@ export const AdminPortal: React.FC<AdminPortalProps> = ({ onBackToWebsite }) => 
         if (!active) return;
         if (res.status === 401) {
           setCurrentUser(null);
-          sessionStorage.removeItem('nexora_active_user');
+          sessionStorage.removeItem('codesnstack_active_user');
         }
       })
       .catch(() => {
@@ -208,7 +208,7 @@ export const AdminPortal: React.FC<AdminPortalProps> = ({ onBackToWebsite }) => 
     isVisible: true, // Display on public website (default: true)
     techCategory: 'dotnet' as 'dotnet' | 'odoo' | 'general',
     isGoogleReview: true,
-    googleReviewUrl: 'https://maps.google.com/?q=Nexora+Systems'
+    googleReviewUrl: 'https://maps.google.com/?q=CodesNStack+Systems'
   });
 
   // Review Bidirectional Translation State
@@ -282,7 +282,7 @@ export const AdminPortal: React.FC<AdminPortalProps> = ({ onBackToWebsite }) => 
 
       const { user } = await res.json();
       setCurrentUser(user);
-      sessionStorage.setItem('nexora_active_user', JSON.stringify(user));
+      sessionStorage.setItem('codesnstack_active_user', JSON.stringify(user));
       refreshUsers();
 
       // Set default tab based on roles
@@ -309,7 +309,7 @@ export const AdminPortal: React.FC<AdminPortalProps> = ({ onBackToWebsite }) => 
     if (currentUser) {
       const updatedSelf = { ...currentUser, password: newPass };
       setCurrentUser(updatedSelf);
-      sessionStorage.setItem('nexora_active_user', JSON.stringify(updatedSelf));
+      sessionStorage.setItem('codesnstack_active_user', JSON.stringify(updatedSelf));
     }
 
     setShowResetAllModal(false);
@@ -331,7 +331,7 @@ export const AdminPortal: React.FC<AdminPortalProps> = ({ onBackToWebsite }) => 
     if (currentUser.id === userToResetPassword.id) {
       const updatedSelf = { ...currentUser, password: newPass };
       setCurrentUser(updatedSelf);
-      sessionStorage.setItem('nexora_active_user', JSON.stringify(updatedSelf));
+      sessionStorage.setItem('codesnstack_active_user', JSON.stringify(updatedSelf));
     }
 
     const userName = userToResetPassword.name;
@@ -343,7 +343,7 @@ export const AdminPortal: React.FC<AdminPortalProps> = ({ onBackToWebsite }) => 
 
   const handleLogout = () => {
     setCurrentUser(null);
-    sessionStorage.removeItem('nexora_active_user');
+    sessionStorage.removeItem('codesnstack_active_user');
     fetch('/api/auth/logout', { method: 'POST' }).catch(() => {});
   };
 
@@ -703,7 +703,7 @@ export const AdminPortal: React.FC<AdminPortalProps> = ({ onBackToWebsite }) => 
       isVisible: true, // Requirement 3: Default visible/display
       techCategory: 'dotnet',
       isGoogleReview: true,
-      googleReviewUrl: 'https://maps.google.com/?q=Nexora+Systems'
+      googleReviewUrl: 'https://maps.google.com/?q=CodesNStack+Systems'
     });
     setShowAddReviewModal(true);
   };
@@ -734,7 +734,7 @@ export const AdminPortal: React.FC<AdminPortalProps> = ({ onBackToWebsite }) => 
       isVisible: rev.isVisible !== undefined ? rev.isVisible : true,
       techCategory: ((rev as any).techCategory || 'dotnet') as 'dotnet' | 'odoo' | 'general',
       isGoogleReview: rev.isGoogleReview,
-      googleReviewUrl: rev.googleReviewUrl || 'https://maps.google.com/?q=Nexora+Systems',
+      googleReviewUrl: rev.googleReviewUrl || 'https://maps.google.com/?q=CodesNStack+Systems',
     });
     setShowAddReviewModal(true);
   };
@@ -1040,7 +1040,7 @@ export const AdminPortal: React.FC<AdminPortalProps> = ({ onBackToWebsite }) => 
 
       if (currentUser && currentUser.id === updated.id) {
         setCurrentUser(updated);
-        sessionStorage.setItem('nexora_active_user', JSON.stringify(updated));
+        sessionStorage.setItem('codesnstack_active_user', JSON.stringify(updated));
       }
 
       setEditUserSuccessNotice(`Updated profile for ${updated.name} and saved to database.`);
@@ -1078,7 +1078,7 @@ export const AdminPortal: React.FC<AdminPortalProps> = ({ onBackToWebsite }) => 
 
     // Immediately revoke/invalidate session if this was the logged-in user
     if (isCurrentSession) {
-      sessionStorage.removeItem('nexora_active_user');
+      sessionStorage.removeItem('codesnstack_active_user');
       setCurrentUser(null);
       setAuthError('Your access permissions have been revoked by an administrator.');
       setUserToRevoke(null);
@@ -1113,7 +1113,7 @@ export const AdminPortal: React.FC<AdminPortalProps> = ({ onBackToWebsite }) => 
           </div>
 
           <h2 className="text-2xl font-black text-slate-900 dark:text-white mb-1">
-            Nexora Command Center
+            CodesNStack Command Center
           </h2>
           <p className="text-slate-500 dark:text-slate-400 text-xs mb-6">
             Private Access for Management Team (Role-Based Authorization)
@@ -1129,7 +1129,7 @@ export const AdminPortal: React.FC<AdminPortalProps> = ({ onBackToWebsite }) => 
                 required
                 value={loginEmail}
                 onChange={e => setLoginEmail(e.target.value)}
-                placeholder="e.g. admin@nexora.io or pm@nexora.io"
+                placeholder="e.g. admin@codesnstack.com or pm@codesnstack.com"
                 className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white text-xs focus:outline-none focus:border-indigo-500 transition-colors"
               />
             </div>
@@ -1183,7 +1183,7 @@ export const AdminPortal: React.FC<AdminPortalProps> = ({ onBackToWebsite }) => 
           </form>
 
           <p className="text-[10px] text-slate-400 dark:text-slate-600 text-center pt-2">
-            Access restricted to authorized Nexora personnel only.
+            Access restricted to authorized CodesNStack personnel only.
           </p>
         </div>
       </div>
@@ -1210,7 +1210,7 @@ export const AdminPortal: React.FC<AdminPortalProps> = ({ onBackToWebsite }) => 
             <div>
               <div className="flex flex-wrap items-center gap-2.5">
                 <h1 className="text-xl sm:text-2xl font-black text-slate-900 dark:text-white tracking-tight">
-                  Nexora Command Center
+                  CodesNStack Command Center
                 </h1>
                 <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-50/90 dark:bg-slate-800/90 text-indigo-700 dark:text-sky-300 border border-indigo-200/90 dark:border-indigo-500/30 text-xs font-mono font-semibold shadow-xs">
                   <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
@@ -2667,7 +2667,7 @@ export const AdminPortal: React.FC<AdminPortalProps> = ({ onBackToWebsite }) => 
                       </label>
                       <input
                         type="text"
-                        placeholder="e.g. Nexora Flow™ Enterprise Suite"
+                        placeholder="e.g. CodesNStack Flow™ Enterprise Suite"
                         value={projectForm.demoProductName}
                         onChange={e => setProjectForm({ ...projectForm, demoProductName: e.target.value })}
                         className="w-full px-3 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white text-xs"
@@ -3219,7 +3219,7 @@ export const AdminPortal: React.FC<AdminPortalProps> = ({ onBackToWebsite }) => 
                 <input
                   type="email"
                   required
-                  placeholder="e.g. s.jenkins@nexora.io"
+                  placeholder="e.g. s.jenkins@codesnstack.com"
                   value={userForm.email}
                   onChange={e => setUserForm({ ...userForm, email: e.target.value })}
                   className="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white"
@@ -3391,7 +3391,7 @@ export const AdminPortal: React.FC<AdminPortalProps> = ({ onBackToWebsite }) => 
                 <input
                   type="email"
                   required
-                  placeholder="e.g. s.jenkins@nexora.io"
+                  placeholder="e.g. s.jenkins@codesnstack.com"
                   value={editUserForm.email}
                   onChange={e => setEditUserForm({ ...editUserForm, email: e.target.value })}
                   className="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white"
@@ -3628,7 +3628,7 @@ export const AdminPortal: React.FC<AdminPortalProps> = ({ onBackToWebsite }) => 
                   className="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white font-mono text-xs focus:ring-2 focus:ring-amber-500"
                 />
                 <span className="text-[10px] text-slate-400 mt-1 block">
-                  Default: <code className="text-amber-600 dark:text-amber-400 font-mono">Nexora#{new Date().getFullYear()}!</code>
+                  Default: <code className="text-amber-600 dark:text-amber-400 font-mono">CodesNStack#{new Date().getFullYear()}!</code>
                 </span>
               </div>
 
@@ -3686,7 +3686,7 @@ export const AdminPortal: React.FC<AdminPortalProps> = ({ onBackToWebsite }) => 
                   <button
                     type="button"
                     onClick={() => {
-                      setIndividualNewPass(`Nexora#${Math.floor(1000 + Math.random() * 9000)}!`);
+                      setIndividualNewPass(`CodesNStack#${Math.floor(1000 + Math.random() * 9000)}!`);
                     }}
                     className="text-[11px] font-semibold text-indigo-600 dark:text-sky-400 hover:underline cursor-pointer"
                   >

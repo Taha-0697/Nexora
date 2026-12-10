@@ -99,7 +99,7 @@ export const DataProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
   // 1. Projects State (Hydrated from Neon DB /api/projects)
   const [projects, setProjects] = useState<Project[]>(() => {
     try {
-      const parsed = safeParseLocalStorage<Project[]>('nexora_projects', initialProjects, true);
+      const parsed = safeParseLocalStorage<Project[]>('codesnstack_projects', initialProjects, true);
       // Wipe out old 6 dummy projects if stored in localStorage
       const hasDummy = Array.isArray(parsed) && parsed.some((p: any) =>
         p.id === 'proj-1' ||
@@ -126,7 +126,7 @@ export const DataProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
         const data = await res.json();
         if (Array.isArray(data)) {
           setProjects(data);
-          localStorage.setItem('nexora_projects', JSON.stringify(data));
+          localStorage.setItem('codesnstack_projects', JSON.stringify(data));
         }
       } else {
         const errJson = await res.json().catch(() => ({}));
@@ -142,7 +142,7 @@ export const DataProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
 
   // 2. Reviews State (Hydrated strictly from Neon DB /api/reviews)
   const [reviews, setReviews] = useState<Review[]>(() => {
-    return safeParseLocalStorage<Review[]>('nexora_reviews', initialReviews, true);
+    return safeParseLocalStorage<Review[]>('codesnstack_reviews', initialReviews, true);
   });
   const [isLoadingReviews, setIsLoadingReviews] = useState<boolean>(true);
 
@@ -154,7 +154,7 @@ export const DataProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
         const data = await res.json();
         if (Array.isArray(data)) {
           setReviews(data);
-          localStorage.setItem('nexora_reviews', JSON.stringify(data));
+          localStorage.setItem('codesnstack_reviews', JSON.stringify(data));
         }
       }
     } catch (err: any) {
@@ -200,7 +200,7 @@ export const DataProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
   ];
 
   const [inquiries, setInquiries] = useState<Inquiry[]>(() => {
-    return safeParseLocalStorage<Inquiry[]>('nexora_inquiries', defaultInquiries, true);
+    return safeParseLocalStorage<Inquiry[]>('codesnstack_inquiries', defaultInquiries, true);
   });
 
   const refreshInquiries = async () => {
@@ -210,7 +210,7 @@ export const DataProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
         const data = await res.json();
         if (Array.isArray(data) && data.length > 0) {
           setInquiries(data);
-          localStorage.setItem('nexora_inquiries', JSON.stringify(data));
+          localStorage.setItem('codesnstack_inquiries', JSON.stringify(data));
         }
       }
     } catch (err) {
@@ -223,12 +223,12 @@ export const DataProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
 
   // 5. Google Review Settings
   const [googleSettings, setGoogleSettings] = useState<GoogleReviewSettings>(() => {
-    return safeParseLocalStorage<GoogleReviewSettings>('nexora_google_settings', initialGoogleSettings, false);
+    return safeParseLocalStorage<GoogleReviewSettings>('codesnstack_google_settings', initialGoogleSettings, false);
   });
 
   // 6. Admin Users State (Hydrated strictly from Neon DB /api/users — no static fallbacks)
   const [adminUsers, setAdminUsers] = useState<TeamMember[]>(() => {
-    return safeParseLocalStorage<TeamMember[]>('nexora_admin_users', [], true);
+    return safeParseLocalStorage<TeamMember[]>('codesnstack_admin_users', [], true);
   });
   const [isLoadingUsers, setIsLoadingUsers] = useState<boolean>(true);
   const [userError, setUserError] = useState<string | null>(null);
@@ -242,7 +242,7 @@ export const DataProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
         const data = await res.json();
         if (Array.isArray(data)) {
           setAdminUsers(data);
-          localStorage.setItem('nexora_admin_users', JSON.stringify(data));
+          localStorage.setItem('codesnstack_admin_users', JSON.stringify(data));
         }
       } else {
         const errJson = await res.json().catch(() => ({}));
@@ -258,7 +258,7 @@ export const DataProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
 
   // 7. Marketing Settings State
   const [marketingSettings, setMarketingSettings] = useState<MarketingSettings>(() => {
-    return safeParseLocalStorage<MarketingSettings>('nexora_marketing_settings', initialMarketingSettings, false);
+    return safeParseLocalStorage<MarketingSettings>('codesnstack_marketing_settings', initialMarketingSettings, false);
   });
 
   const refreshMarketingCampaigns = async () => {
@@ -292,27 +292,27 @@ export const DataProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
 
   // Persist updates to localStorage
   useEffect(() => {
-    localStorage.setItem('nexora_projects', JSON.stringify(projects));
+    localStorage.setItem('codesnstack_projects', JSON.stringify(projects));
   }, [projects]);
 
   useEffect(() => {
-    localStorage.setItem('nexora_reviews', JSON.stringify(reviews));
+    localStorage.setItem('codesnstack_reviews', JSON.stringify(reviews));
   }, [reviews]);
 
   useEffect(() => {
-    localStorage.setItem('nexora_inquiries', JSON.stringify(inquiries));
+    localStorage.setItem('codesnstack_inquiries', JSON.stringify(inquiries));
   }, [inquiries]);
 
   useEffect(() => {
-    localStorage.setItem('nexora_google_settings', JSON.stringify(googleSettings));
+    localStorage.setItem('codesnstack_google_settings', JSON.stringify(googleSettings));
   }, [googleSettings]);
 
   useEffect(() => {
-    localStorage.setItem('nexora_admin_users', JSON.stringify(adminUsers));
+    localStorage.setItem('codesnstack_admin_users', JSON.stringify(adminUsers));
   }, [adminUsers]);
 
   useEffect(() => {
-    localStorage.setItem('nexora_marketing_settings', JSON.stringify(marketingSettings));
+    localStorage.setItem('codesnstack_marketing_settings', JSON.stringify(marketingSettings));
   }, [marketingSettings]);
 
   // Project Handlers (Connected to Neon DB API)
@@ -428,7 +428,7 @@ export const DataProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
   // Review Handlers (Connected strictly to Neon DB API with Author-Only Enforcement)
   const getActiveSessionUser = () => {
     try {
-      const saved = sessionStorage.getItem('nexora_active_user');
+      const saved = sessionStorage.getItem('codesnstack_active_user');
       return saved ? JSON.parse(saved) : null;
     } catch {
       return null;
@@ -687,7 +687,7 @@ export const DataProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
   };
 
   const resetUserPassword = (userId: string, newPassword?: string): string => {
-    const finalPassword = newPassword?.trim() || `nexora${Math.floor(1000 + Math.random() * 9000)}!`;
+    const finalPassword = newPassword?.trim() || `codesnstack${Math.floor(1000 + Math.random() * 9000)}!`;
     setAdminUsers(prev => prev.map(u => (u.id === userId ? { ...u, password: finalPassword } : u)));
     fetch(`/api/admin/users/${userId}`, {
       method: 'PATCH',
@@ -698,7 +698,7 @@ export const DataProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
   };
 
   const resetAllPasswords = (newPassword?: string): string => {
-    const finalPassword = newPassword?.trim() || `Nexora#${new Date().getFullYear()}!`;
+    const finalPassword = newPassword?.trim() || `CodesNStack#${new Date().getFullYear()}!`;
     setAdminUsers(prev => {
       prev.forEach(u => {
         fetch(`/api/admin/users/${u.id}`, {
@@ -715,7 +715,7 @@ export const DataProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
   const resetPasswordByEmail = (email: string, newPassword?: string): boolean => {
     const target = adminUsers.find(u => (u.email || '').toLowerCase() === email.trim().toLowerCase());
     if (!target) return false;
-    const finalPassword = newPassword?.trim() || `Nexora#${Math.floor(1000 + Math.random() * 9000)}!`;
+    const finalPassword = newPassword?.trim() || `CodesNStack#${Math.floor(1000 + Math.random() * 9000)}!`;
     setAdminUsers(prev => prev.map(u => (u.id === target.id ? { ...u, password: finalPassword } : u)));
     fetch(`/api/admin/users/${target.id}`, {
       method: 'PATCH',
@@ -851,11 +851,11 @@ export const DataProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
     setGoogleSettings(initialGoogleSettings);
     setAdminUsers([]);
     setMarketingSettings(initialMarketingSettings);
-    localStorage.removeItem('nexora_projects');
-    localStorage.removeItem('nexora_reviews');
-    localStorage.removeItem('nexora_google_settings');
-    localStorage.removeItem('nexora_admin_users');
-    localStorage.removeItem('nexora_marketing_settings');
+    localStorage.removeItem('codesnstack_projects');
+    localStorage.removeItem('codesnstack_reviews');
+    localStorage.removeItem('codesnstack_google_settings');
+    localStorage.removeItem('codesnstack_admin_users');
+    localStorage.removeItem('codesnstack_marketing_settings');
   };
 
   return (

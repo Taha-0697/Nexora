@@ -85,7 +85,7 @@ export function formatReview(r: any): FormattedReview {
     isVisible,
     techCategory,
     isGoogleReview,
-    googleReviewUrl: r.googleReviewUrl || 'https://maps.google.com/?q=Nexora+Systems',
+    googleReviewUrl: r.googleReviewUrl || 'https://maps.google.com/?q=CodesNStack+Systems',
     createdAt: r.createdAt,
   };
 }

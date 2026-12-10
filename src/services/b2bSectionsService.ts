@@ -80,10 +80,10 @@ export interface CaseStudiesSettings {
 }
 
 const STORAGE_KEYS = {
-  LOGOS: 'nexora_b2b_logos_v5',
-  MARQUEE_SETTINGS: 'nexora_b2b_marquee_settings_v5',
-  CASE_STUDIES: 'nexora_b2b_casestudies_v5',
-  CASE_STUDIES_SETTINGS: 'nexora_b2b_casestudies_settings_v5',
+  LOGOS: 'codesnstack_b2b_logos_v5',
+  MARQUEE_SETTINGS: 'codesnstack_b2b_marquee_settings_v5',
+  CASE_STUDIES: 'codesnstack_b2b_casestudies_v5',
+  CASE_STUDIES_SETTINGS: 'codesnstack_b2b_casestudies_settings_v5',
 };
 
 // Automatic legacy cleanup: purge any old version keys or entries containing legacy names
@@ -111,9 +111,9 @@ if (typeof window !== 'undefined' && window.localStorage) {
   }
 }
 
-export const B2B_SECTIONS_EVENT = 'nexora_b2b_sections_updated';
+export const B2B_SECTIONS_EVENT = 'codesnstack_b2b_sections_updated';
 
-// Default Logos in Nexora Systems' Dark Tech Brand Identity
+// Default Logos in CodesNStack' Dark Tech Brand Identity
 export const DEFAULT_LOGOS: ClientLogo[] = [
   {
     id: 'logo-medpulse',
@@ -261,7 +261,7 @@ export const DEFAULT_CASE_STUDIES: CaseStudy[] = [
     title: 'Multi-Warehouse Inventory & Supply Chain Consolidation on Odoo 17',
     categoryTag: 'ODOO RESCUE · DIGITAL SERVICES',
     serviceField: 'Odoo Enterprise & Python Bridges',
-    summary: 'A GCC distribution group with 14 regional fulfillment depots suffered critical inventory desynchronization and audit bottlenecks across legacy ERP silos. Nexora engineered a high-concurrency Odoo 17 Enterprise pipeline with bidirectional MSSQL inventory bridges and real-time barcode telemetry.',
+    summary: 'A GCC distribution group with 14 regional fulfillment depots suffered critical inventory desynchronization and audit bottlenecks across legacy ERP silos. CodesNStack engineered a high-concurrency Odoo 17 Enterprise pipeline with bidirectional MSSQL inventory bridges and real-time barcode telemetry.',
     outcomeHighlight: 'Reduced inter-warehouse reconciliation cycles by 83% while eliminating over $420,000 in redundant stock bloat within the first 90 days.',
     imageUrl: 'https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=1200&q=80',
     storyUrl: '#contact',
@@ -349,20 +349,20 @@ export const DEFAULT_CASE_STUDIES: CaseStudy[] = [
     order: 7
   },
   {
-    id: 'cs-nexora-flow-suite',
-    title: 'Nexora Flow™ Enterprise ERP & Autonomous Operations Suite',
+    id: 'cs-codesnstack-flow-suite',
+    title: 'CodesNStack Flow™ Enterprise ERP & Autonomous Operations Suite',
     categoryTag: '.NET 9 CORE, REACT 19 & REDIS · PROPRIETARY SUITE',
     serviceField: 'Proprietary Suite',
     summary: 'Turnkey proprietary operations and resource planning suite engineered for mid-to-large enterprises. Integrates supply chain inventory, real-time banking rails, and automated multi-branch financial ledgers with 100% intellectual property ownership and zero recurring per-seat licensing fees.',
     outcomeHighlight: 'Turnkey deployment in under 14 days, 100% IP ownership, and sub-35ms live telemetry across 45+ enterprise distribution nodes.',
     imageUrl: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1200&q=80',
     storyUrl: '#contact',
-    client: 'Nexora Software Assets',
+    client: 'CodesNStack Software Assets',
     industry: 'Enterprise Software & Supply Chain',
     isHero: false,
     isStacked: false,
     isProprietary: true,
-    demoProductName: 'Nexora Flow™ Enterprise Suite',
+    demoProductName: 'CodesNStack Flow™ Enterprise Suite',
     order: 8
   }
 ];
@@ -725,7 +725,7 @@ if (typeof window !== 'undefined') {
 }
 
 // ----------------------------------------------------------------------
-// RESET TO PRISTINE NEXORA DEFAULTS
+// RESET TO PRISTINE CODESNSTACK DEFAULTS
 // ----------------------------------------------------------------------
 
 export function resetB2BSectionsToDefault(): void {

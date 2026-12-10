@@ -13,7 +13,7 @@ export interface TranslationResult {
   error?: string;
 }
 
-const AR_CACHE_STORAGE_KEY = 'nexora_ar_translation_cache_v2';
+const AR_CACHE_STORAGE_KEY = 'codesnstack_ar_translation_cache_v2';
 const memoryArCache = new Map<string, string>();
 const inflightRequests = new Map<string, Promise<string>>();
 
@@ -91,8 +91,8 @@ const PROTECTED_TECH_TERMS: string[] = [
   'API',
   'SOC2',
   'GDPR',
-  'Nexora Systems',
-  'Nexora',
+  'CodesNStack',
+  'CodesNStack',
 ];
 
 // Hydrate memory cache from localStorage once on load
