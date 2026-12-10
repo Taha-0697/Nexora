@@ -149,17 +149,17 @@ export const Contact: React.FC<ContactProps> = ({ initialService = '' }) => {
       } else {
         setSubmitError(
           result.error ||
-            (language === 'ar'
-              ? 'حدث خطأ أثناء إرسال الاستفسار. يرجى المحاولة مرة أخرى.'
-              : 'Failed to transmit inquiry via EmailJS. Please try again.')
+          (language === 'ar'
+            ? 'حدث خطأ أثناء إرسال الاستفسار. يرجى المحاولة مرة أخرى.'
+            : 'Failed to transmit inquiry via EmailJS. Please try again.')
         )
       }
     } catch (err: any) {
       setSubmitError(
         err?.message ||
-          (language === 'ar'
-            ? 'حدث خطأ غير متوقع أثناء الإرسال.'
-            : 'An unexpected transmission error occurred.')
+        (language === 'ar'
+          ? 'حدث خطأ غير متوقع أثناء الإرسال.'
+          : 'An unexpected transmission error occurred.')
       )
     } finally {
       setIsSubmitting(false)
@@ -214,10 +214,10 @@ export const Contact: React.FC<ContactProps> = ({ initialService = '' }) => {
                       Inquiry Email
                     </div>
                     <a
-                      href='mailto:solutions@codesnstack.com'
+                      href='mailto:contact@codesnstack.com'
                       className='text-xs sm:text-sm font-semibold text-slate-900 dark:text-white hover:text-indigo-600 dark:hover:text-sky-400'
                     >
-                      solutions@codesnstack.com
+                      contact@codesnstack.com
                     </a>
                   </div>
                 </div>
@@ -433,11 +433,10 @@ export const Contact: React.FC<ContactProps> = ({ initialService = '' }) => {
                             type='button'
                             key={stack}
                             onClick={() => toggleStack(stack)}
-                            className={`px-2.5 py-1 rounded-lg text-xs font-mono transition-all cursor-pointer ${
-                              isSelected
-                                ? 'bg-indigo-600 text-white font-semibold'
-                                : 'bg-slate-100 dark:bg-dark-800 text-slate-600 dark:text-slate-400 border border-slate-200 dark:border-slate-700 hover:border-indigo-400'
-                            }`}
+                            className={`px-2.5 py-1 rounded-lg text-xs font-mono transition-all cursor-pointer ${isSelected
+                              ? 'bg-indigo-600 text-white font-semibold'
+                              : 'bg-slate-100 dark:bg-dark-800 text-slate-600 dark:text-slate-400 border border-slate-200 dark:border-slate-700 hover:border-indigo-400'
+                              }`}
                           >
                             {stack}
                           </button>
@@ -527,11 +526,10 @@ export const Contact: React.FC<ContactProps> = ({ initialService = '' }) => {
                   <button
                     type='submit'
                     disabled={isSubmitting}
-                    className={`w-full py-3.5 sm:py-4 rounded-xl text-white font-extrabold text-sm tracking-wide shadow-lg transition-all flex items-center justify-center gap-2 ${
-                      isSubmitting
-                        ? 'bg-slate-400 dark:bg-slate-700 cursor-not-allowed opacity-80'
-                        : 'bg-gradient-to-r from-indigo-600 via-blue-600 to-indigo-700 hover:from-indigo-500 hover:to-blue-500 shadow-indigo-600/25 hover:shadow-indigo-600/40 active:scale-98 cursor-pointer'
-                    }`}
+                    className={`w-full py-3.5 sm:py-4 rounded-xl text-white font-extrabold text-sm tracking-wide shadow-lg transition-all flex items-center justify-center gap-2 ${isSubmitting
+                      ? 'bg-slate-400 dark:bg-slate-700 cursor-not-allowed opacity-80'
+                      : 'bg-gradient-to-r from-indigo-600 via-blue-600 to-indigo-700 hover:from-indigo-500 hover:to-blue-500 shadow-indigo-600/25 hover:shadow-indigo-600/40 active:scale-98 cursor-pointer'
+                      }`}
                   >
                     {isSubmitting ? (
                       <>
